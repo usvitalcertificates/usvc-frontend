@@ -118,8 +118,8 @@ try {
   assert.match(sitemapResponse.headers.get("content-type"), /xml/);
   const xml = await sitemapResponse.text();
   const urls = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => decode(url));
-  assert.equal(urls.length, 242);
-  assert.equal(new Set(urls).size, 242);
+  assert.equal(urls.length, 272);
+  assert.equal(new Set(urls).size, 272);
   assert(urls.every((url) => new URL(url).origin === site));
   assert(urls.includes(`${site}/guides`));
   assert(
@@ -203,7 +203,7 @@ try {
     const match = new URL(url).pathname.match(/^\/guides\/([^/]+)\/birth-certificate$/);
     return match ? [match[1]] : [];
   });
-  assert.equal(guideStates.length, 43);
+  assert.equal(guideStates.length, 50);
   const guideIndexUrl = `${site}/guides`;
   const guideIndex = renderedPages.get(guideIndexUrl);
   assert(guideIndex, "Guide directory must be in the sitemap");
@@ -214,8 +214,8 @@ try {
         /href="\/guides\/[^"/]+\/(?:birth|death|marriage|divorce)-certificate"/g,
       ) || []
     ).length,
-    172,
-    "Guide directory must link all 172 guides",
+    200,
+    "Guide directory must link all 200 guides",
   );
   for (const type of ["birth", "death", "marriage", "divorce"]) {
     assert(guideIndexMain.includes(`id="${type}-guides"`), `${type}: missing footer destination`);
@@ -257,8 +257,13 @@ try {
           "apostille-birth-certificate",
           "replace-birth-certificate",
           "birth-certificate-correction",
+          "birth-certificate-for-passport",
         ],
-        death: ["how-to-get-death-certificate", "death-certificate-cost"],
+        death: [
+          "how-to-get-death-certificate",
+          "death-certificate-cost",
+          "certified-vs-informational-copy",
+        ],
         marriage: ["replace-marriage-certificate", "marriage-license-vs-certificate"],
         divorce: ["copy-of-divorce-decree"],
       }[type] ?? [];
@@ -271,7 +276,9 @@ try {
     if (type !== "birth") {
       // October 27 research batch, or the November 27 batches (NE, NV, OK, DE, ID, OR, WV, IA, HI, ND).
       assert(
-        ["10/27/2026", "11/27/2026", "11/28/2026"].some((date) => html.includes(date)),
+        ["10/27/2026", "11/27/2026", "11/28/2026", "11/29/2026"].some((date) =>
+          html.includes(date),
+        ),
         url,
       );
       assert(!html.includes("Source unavailable"), url);
@@ -349,7 +356,7 @@ try {
   assertNoEmDash(llms, "/llms.txt");
   assert(llms.startsWith("# US Vital Certificates (USVC)\n"));
   assert(llms.includes("not a government agency"));
-  assert.equal((llms.match(/\/guides\//g) || []).length, 181);
+  assert.equal((llms.match(/\/guides\//g) || []).length, 211);
   const links = [...llms.matchAll(/\]\((https:\/\/[^)]+)\)/g)].map((m) => m[1]);
   assert(links.length > 13);
   for (const link of links) {
@@ -410,7 +417,7 @@ try {
     "/state/not-a-state",
     "/state/California",
     "/guides/not-a-state/birth-certificate",
-    "/guides/alabama/death-certificate",
+    "/guides/vermont/death-certificate",
     "/guides/california/not-a-certificate",
     "/guides/California/divorce-certificate",
     "/guides/California/birth-certificate",

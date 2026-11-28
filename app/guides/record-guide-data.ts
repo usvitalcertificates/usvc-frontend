@@ -2746,4 +2746,551 @@ export const RECORD_GUIDE_DATA = {
       },
     },
   },
+  minnesota: {
+    name: "Minnesota",
+    records: {
+      birth: {
+        url: "https://www.cdc.gov/nchs/w2w/minnesota.htm",
+        authority: "Minnesota Department of Health, Office of Vital Records",
+        record:
+          "Request a certified birth certificate from the state office or from any Minnesota county vital records office.",
+        access:
+          "Check that you have a tangible interest in the record, and bring valid ID or have a mailed request notarized as the county office requires.",
+        route:
+          "Mail the request to Minnesota Department of Health Vital Records in St. Paul, or apply at any county vital records office.",
+        detail: "The state office holds Minnesota birth records from January 1900 to the present.",
+        sourceChecked: "11/29/2026",
+        extra: [
+          [
+            "Olmsted County: birth certificates",
+            "https://www.olmstedcounty.gov/residents/licensing-permits-records/vital-records/birth-certificates",
+          ],
+        ],
+      },
+      death: {
+        url: "https://www.cdc.gov/nchs/w2w/minnesota.htm",
+        authority: "Minnesota Department of Health, Office of Vital Records",
+        record:
+          "Request a certified copy of the death certificate from the state office or from any Minnesota county vital records office.",
+        access:
+          "Check that you have a tangible interest in the record, and have a mailed request for a certified copy notarized before you send it.",
+        route:
+          "Mail the request to Minnesota Department of Health Vital Records in St. Paul, or apply at any county vital records office.",
+        detail: "The state office holds Minnesota death records from January 1908 to the present.",
+        sourceChecked: "11/29/2026",
+        extra: [
+          [
+            "Olmsted County: death certificates",
+            "https://www.olmstedcounty.gov/residents/licensing-permits-records/vital-records/death-certificates",
+          ],
+        ],
+      },
+      marriage: {
+        url: "https://www.cdc.gov/nchs/w2w/minnesota.htm",
+        authority: "The local registrar in the Minnesota county that issued the marriage license",
+        record:
+          "Request a certified marriage certificate from the county that issued the license; the state does not keep marriage records.",
+        access:
+          "Check the county office’s current eligibility and identification requirements before you request a copy.",
+        route:
+          "Contact the vital records office in the county that issued the license, by mail, in person or through its online ordering partner.",
+        detail:
+          "If you do not know the county, search the Minnesota Official Marriage System, which lists certificates from all Minnesota counties.",
+        sourceChecked: "11/29/2026",
+        extra: [
+          [
+            "Olmsted County: marriage license and marriage certificate",
+            "https://www.olmstedcounty.gov/residents/licensing-permits-records/vital-records/marriage-license-marriage-certificate",
+          ],
+        ],
+      },
+      divorce: {
+        url: "https://www.cdc.gov/nchs/w2w/minnesota.htm",
+        authority: "The court administrator in the Minnesota county where the divorce was granted",
+        record:
+          "Request a certified copy of the divorce decree from district court administration; the state does not keep divorce records.",
+        access:
+          "Check the court administrator’s current eligibility and identification requirements before you request a copy.",
+        route: "Contact court administration in the county where the divorce case was filed.",
+        detail:
+          "Have the names of both parties and the county where the case was filed ready when you contact the court.",
+        sourceChecked: "11/29/2026",
+        extra: [],
+      },
+    },
+  },
+  wisconsin: {
+    name: "Wisconsin",
+    records: {
+      birth: {
+        url: "https://www.dhs.wisconsin.gov/vitalrecords/record.htm",
+        authority: "Wisconsin Department of Health Services, State Vital Records Office",
+        record:
+          "Request a certified birth certificate; ask for the long form if you need the birth facility, time of birth or birth weight.",
+        access:
+          "Check the eligibility list on the application, and include a copy of one unexpired photo ID or two documents such as a lease and a utility bill.",
+        route:
+          "Mail the application to the State Vital Records Office in Madison, order through VitalChek, or ask a county Register of Deeds office.",
+        detail:
+          "The state office has records from October 1907 to the present, plus a limited number of earlier records.",
+        sourceChecked: "11/29/2026",
+        extra: [
+          [
+            "Wisconsin Vital Records: application forms",
+            "https://www.dhs.wisconsin.gov/vitalrecords/applications.htm",
+          ],
+          [
+            "Wisconsin Vital Records: local offices",
+            "https://www.dhs.wisconsin.gov/vitalrecords/services.htm",
+          ],
+        ],
+      },
+      death: {
+        url: "https://www.dhs.wisconsin.gov/vitalrecords/record.htm",
+        authority: "Wisconsin Department of Health Services, State Vital Records Office",
+        record:
+          "Request a Fact of Death certificate for most financial matters, or an extended certificate showing cause of death for insurance claims.",
+        access:
+          "Check the eligibility list on the application; an extended copy of a death under 50 years old needs a direct and tangible interest.",
+        route:
+          "Mail the application to the State Vital Records Office in Madison, order through VitalChek, or ask a county Register of Deeds office.",
+        detail:
+          "The state office has records from October 1907 to the present; Milwaukee and West Allis city health offices also issue death records.",
+        sourceChecked: "11/29/2026",
+        extra: [
+          [
+            "Wisconsin Vital Records: application forms",
+            "https://www.dhs.wisconsin.gov/vitalrecords/applications.htm",
+          ],
+          [
+            "Wisconsin Vital Records: local offices",
+            "https://www.dhs.wisconsin.gov/vitalrecords/services.htm",
+          ],
+        ],
+      },
+      marriage: {
+        url: "https://www.dhs.wisconsin.gov/vitalrecords/record.htm",
+        authority: "Wisconsin State Vital Records Office and county Register of Deeds offices",
+        record:
+          "Request a certified marriage certificate from the state office or from a county Register of Deeds office.",
+        access:
+          "Check the eligibility list on the application, and include a copy of one unexpired photo ID or two documents showing your name.",
+        route:
+          "Mail the marriage application to the State Vital Records Office in Madison, order through VitalChek, or contact a Register of Deeds.",
+        detail:
+          "The state office has records from October 1907 to the present; local availability varies by date, so check with the county first.",
+        sourceChecked: "11/29/2026",
+        extra: [
+          [
+            "Wisconsin Vital Records: application forms",
+            "https://www.dhs.wisconsin.gov/vitalrecords/applications.htm",
+          ],
+          [
+            "Wisconsin Vital Records: local offices",
+            "https://www.dhs.wisconsin.gov/vitalrecords/services.htm",
+          ],
+        ],
+      },
+      divorce: {
+        url: "https://www.dhs.wisconsin.gov/vitalrecords/record.htm",
+        authority:
+          "Wisconsin State Vital Records Office and the clerk of court in the county where the divorce was granted",
+        record:
+          "Request the one-page Certificate of Divorce from the state, or the full decree or judgment from the county clerk of court.",
+        access:
+          "Check the eligibility list on the divorce application, and include a copy of one unexpired photo ID or two documents showing your name.",
+        route:
+          "Mail the divorce application to the State Vital Records Office in Madison, or contact the clerk of court for the full decree.",
+        detail:
+          "The state Certificate of Divorce lists only the parties, the date and the place; it is not a copy of the court’s judgment.",
+        sourceChecked: "11/29/2026",
+        extra: [
+          [
+            "Wisconsin Vital Records: application forms",
+            "https://www.dhs.wisconsin.gov/vitalrecords/applications.htm",
+          ],
+          ["CDC: Wisconsin record offices", "https://www.cdc.gov/nchs/w2w/wisconsin.htm"],
+        ],
+      },
+    },
+  },
+  kentucky: {
+    name: "Kentucky",
+    records: {
+      birth: {
+        url: "https://www.cdc.gov/nchs/w2w/kentucky.htm",
+        authority: "Kentucky Cabinet for Health and Family Services, Office of Vital Statistics",
+        record: "Request a certified birth certificate from the state Office of Vital Statistics.",
+        access:
+          "Check the office’s current eligibility and identification requirements before you send your request.",
+        route:
+          "Mail the request to the Office of Vital Statistics in Frankfort, or order online, by phone or in person.",
+        detail:
+          "The state office holds birth records from January 1911; ask the Kentucky Department for Libraries and Archives about earlier births.",
+        sourceChecked: "11/29/2026",
+        extra: [
+          [
+            "SSA: Kentucky vital records guidance",
+            "https://secure.ssa.gov/poms.nsf/lnx/0200308036",
+          ],
+        ],
+      },
+      death: {
+        url: "https://www.cdc.gov/nchs/w2w/kentucky.htm",
+        authority: "Kentucky Cabinet for Health and Family Services, Office of Vital Statistics",
+        record:
+          "Request a certified copy of the death certificate from the state Office of Vital Statistics.",
+        access:
+          "Check the office’s current eligibility and identification requirements before you send your request.",
+        route:
+          "Mail the request to the Office of Vital Statistics in Frankfort, or order online, by phone or in person.",
+        detail:
+          "The state office holds death records from January 1911; ask the Kentucky Department for Libraries and Archives about earlier deaths.",
+        sourceChecked: "11/29/2026",
+        extra: [
+          [
+            "SSA: Kentucky vital records guidance",
+            "https://secure.ssa.gov/poms.nsf/lnx/0200308036",
+          ],
+        ],
+      },
+      marriage: {
+        url: "https://www.cdc.gov/nchs/w2w/kentucky.htm",
+        authority:
+          "Kentucky Office of Vital Statistics and the county clerk in the county that issued the license",
+        record:
+          "Request a state marriage certificate for marriages from June 1958 on, or a copy from the county clerk that issued the license.",
+        access:
+          "Check the office’s current eligibility and identification requirements before you send your request.",
+        route:
+          "Mail the request to the Office of Vital Statistics in Frankfort, or contact the county clerk in the county that issued the license.",
+        detail:
+          "The state holds marriage records from June 1, 1958; for earlier marriages, go to the county clerk that issued the license.",
+        sourceChecked: "11/29/2026",
+        extra: [
+          [
+            "SSA: Kentucky vital records guidance",
+            "https://secure.ssa.gov/poms.nsf/lnx/0200308036",
+          ],
+        ],
+      },
+      divorce: {
+        url: "https://www.cdc.gov/nchs/w2w/kentucky.htm",
+        authority:
+          "Kentucky Office of Vital Statistics and the circuit court clerk in the county where the divorce was granted",
+        record:
+          "Request a state divorce certificate for divorces from June 1958 on, or the divorce decree from the circuit court clerk.",
+        access:
+          "Check the office’s or court clerk’s current eligibility and identification requirements before you request a copy.",
+        route:
+          "Mail the request to the Office of Vital Statistics in Frankfort, or contact the circuit court clerk in the county that granted the divorce.",
+        detail:
+          "The state holds divorce records from June 1, 1958; for earlier divorces, go to the circuit court clerk in the county of the divorce.",
+        sourceChecked: "11/29/2026",
+        extra: [
+          [
+            "SSA: Kentucky vital records guidance",
+            "https://secure.ssa.gov/poms.nsf/lnx/0200308036",
+          ],
+        ],
+      },
+    },
+  },
+  alabama: {
+    name: "Alabama",
+    records: {
+      birth: {
+        url: "https://www.alabamapublichealth.gov/vitalrecords/birth-certificates.html",
+        authority: "Alabama Department of Public Health, Center for Health Statistics",
+        record:
+          "Request a certified copy of the birth certificate; records stay restricted for 125 years from the date of birth.",
+        access:
+          "Check that you are the registrant, a parent or legal guardian, spouse, child, sibling or legal representative, and bring acceptable ID.",
+        route:
+          "Mail form HS14 to the Center for Health Statistics in Montgomery, or apply in person at any Alabama county health department.",
+        detail:
+          "The Center for Health Statistics has filed birth certificates for people born in Alabama since 1908.",
+        sourceChecked: "11/29/2026",
+        extra: [
+          [
+            "Alabama Vital Records: ID requirements",
+            "https://www.alabamapublichealth.gov/vitalrecords/id-requirements.html",
+          ],
+          ["Alabama Vital Records: overview", "https://www.alabamapublichealth.gov/vitalrecords/"],
+        ],
+      },
+      death: {
+        url: "https://www.alabamapublichealth.gov/vitalrecords/death-certificates.html",
+        authority: "Alabama Department of Public Health, Center for Health Statistics",
+        record:
+          "Request a certified copy of the death certificate; anyone may order one once it is more than 25 years old.",
+        access:
+          "For deaths within 25 years, check that you are a parent, spouse, child, sibling, grandchild with proof, informant or legal representative.",
+        route:
+          "Mail form HS14 to the Center for Health Statistics in Montgomery, or apply in person at any Alabama county health department.",
+        detail:
+          "The Center for Health Statistics has filed death certificates for deaths in Alabama since 1908.",
+        sourceChecked: "11/29/2026",
+        extra: [
+          [
+            "Alabama Vital Records: ID requirements",
+            "https://www.alabamapublichealth.gov/vitalrecords/id-requirements.html",
+          ],
+        ],
+      },
+      marriage: {
+        url: "https://www.alabamapublichealth.gov/vitalrecords/marriage-certificates.html",
+        authority:
+          "Alabama Center for Health Statistics and the probate court in the county that issued the license",
+        record:
+          "Request a certified copy of the marriage certificate from the state, or from the county probate office for older marriages.",
+        access:
+          "Alabama marriage certificates are unrestricted, so give enough detail for the office to locate the record.",
+        route:
+          "Mail form HS14 to the Center for Health Statistics, or apply at any county health department for marriages from August 1936 on.",
+        detail:
+          "The state has filed marriage certificates since August 1936; for earlier marriages, contact the probate office that issued the license.",
+        sourceChecked: "11/29/2026",
+        extra: [
+          ["Alabama Vital Records: overview", "https://www.alabamapublichealth.gov/vitalrecords/"],
+        ],
+      },
+      divorce: {
+        url: "https://www.alabamapublichealth.gov/vitalrecords/divorce-certificates.html",
+        authority:
+          "Alabama Center for Health Statistics and the circuit court in the county that granted the divorce",
+        record:
+          "Request a certified divorce certificate from the state, or ask the circuit court clerk for a copy of the divorce decree.",
+        access:
+          "Alabama divorce certificates are unrestricted, so give enough detail for the office to locate the record.",
+        route:
+          "Mail form HS14 to the Center for Health Statistics, apply at a county health department, or contact the county circuit court.",
+        detail:
+          "The state has filed divorce certificates since 1950; for divorces before 1950, contact the circuit court in the county that granted it.",
+        sourceChecked: "11/29/2026",
+        extra: [
+          ["Alabama Vital Records: overview", "https://www.alabamapublichealth.gov/vitalrecords/"],
+        ],
+      },
+    },
+  },
+  montana: {
+    name: "Montana",
+    records: {
+      birth: {
+        url: "https://dphhs.mt.gov/VitalRecords/BirthDeathCertificates",
+        authority:
+          "Montana Department of Public Health and Human Services, Office of Vital Records",
+        record:
+          "Request a certified birth certificate for legal identification; informational copies are for genealogy or personal records only.",
+        access:
+          "Check the office’s current eligibility rules, and include a copy of valid ID or have your mail application notarized.",
+        route:
+          "Mail the application to Montana Vital Records in Helena, or apply in person at any county Clerk and Recorder’s office in Montana.",
+        detail:
+          "The state office no longer offers walk-in service, and it has held birth records since late 1907.",
+        sourceChecked: "11/29/2026",
+        extra: [
+          [
+            "Montana Vital Records: certified vs informational certificates",
+            "https://dphhs.mt.gov/VitalRecords/InformationalCertificates",
+          ],
+          ["CDC: Montana record offices", "https://www.cdc.gov/nchs/w2w/montana.htm"],
+        ],
+      },
+      death: {
+        url: "https://dphhs.mt.gov/VitalRecords/BirthDeathCertificates",
+        authority:
+          "Montana Department of Public Health and Human Services, Office of Vital Records",
+        record:
+          "Request a certified copy of the death certificate, or an informational copy for genealogy or personal records.",
+        access:
+          "Check the office’s current eligibility rules, and include a copy of valid ID or have your mail application notarized.",
+        route:
+          "Mail the application to Montana Vital Records in Helena, or apply in person at any county Clerk and Recorder’s office in Montana.",
+        detail:
+          "You can order at any county Clerk and Recorder’s office no matter where in Montana the death occurred.",
+        sourceChecked: "11/29/2026",
+        extra: [["CDC: Montana record offices", "https://www.cdc.gov/nchs/w2w/montana.htm"]],
+      },
+      marriage: {
+        url: "https://dphhs.mt.gov/vitalrecords/MarriageAndDivorce",
+        authority:
+          "The Clerk of District Court in the county where the marriage license was purchased",
+        record:
+          "Request a certified marriage certificate from the Clerk of District Court; the state office does not issue certified copies.",
+        access:
+          "Check the Clerk of District Court’s current eligibility and identification requirements before you request a copy.",
+        route:
+          "Contact the Clerk of District Court in the county where the license was bought, which may differ from where the ceremony took place.",
+        detail:
+          "If you do not know the county, Montana Vital Records can search its statewide marriage index, which covers 1943 to the present.",
+        sourceChecked: "11/29/2026",
+        extra: [["CDC: Montana record offices", "https://www.cdc.gov/nchs/w2w/montana.htm"]],
+      },
+      divorce: {
+        url: "https://dphhs.mt.gov/vitalrecords/MarriageAndDivorce",
+        authority: "The Clerk of District Court in the county where the divorce was filed",
+        record:
+          "Request a certified copy of the divorce decree from the Clerk of District Court; the state office does not issue divorce copies.",
+        access:
+          "Check the Clerk of District Court’s current eligibility and identification requirements before you request a copy.",
+        route:
+          "Contact the Clerk of District Court in the county where the divorce was filed and granted.",
+        detail:
+          "If you do not know the county, Montana Vital Records can search its statewide divorce index, which covers 1943 to the present.",
+        sourceChecked: "11/29/2026",
+        extra: [["CDC: Montana record offices", "https://www.cdc.gov/nchs/w2w/montana.htm"]],
+      },
+    },
+  },
+  maine: {
+    name: "Maine",
+    records: {
+      birth: {
+        url: "https://www.cdc.gov/nchs/w2w/maine.htm",
+        authority:
+          "Maine Center for Disease Control and Prevention, Vital Records, and municipal clerks",
+        record:
+          "Request a certified copy of the birth certificate from the state office or the city or town clerk.",
+        access:
+          "Include a copy of government photo ID, plus proof of lineage or a direct and legitimate interest if you are not named on the record.",
+        route:
+          "Send a written request to Maine CDC Vital Records in Augusta, or contact the municipal clerk where the birth occurred.",
+        detail:
+          "The state office holds records since 1923, the Maine State Archives holds 1892 to 1922, and older records stay with the municipality.",
+        sourceChecked: "11/29/2026",
+        extra: [
+          [
+            "City of Auburn: birth, marriage and death records",
+            "https://www.auburnmaine.gov/departments/city_clerk/birth_marriage_death_records.php",
+          ],
+        ],
+      },
+      death: {
+        url: "https://www.cdc.gov/nchs/w2w/maine.htm",
+        authority:
+          "Maine Center for Disease Control and Prevention, Vital Records, and municipal clerks",
+        record:
+          "Request a certified copy of the death certificate from the state office or the city or town clerk.",
+        access:
+          "Include a copy of government photo ID, plus proof of lineage or a direct and legitimate interest if you are not named on the record.",
+        route:
+          "Send a written request to Maine CDC Vital Records in Augusta, or contact the municipal clerk where the death occurred.",
+        detail:
+          "The state office holds records since 1923, the Maine State Archives holds 1892 to 1922, and older records stay with the municipality.",
+        sourceChecked: "11/29/2026",
+        extra: [
+          [
+            "City of Auburn: birth, marriage and death records",
+            "https://www.auburnmaine.gov/departments/city_clerk/birth_marriage_death_records.php",
+          ],
+        ],
+      },
+      marriage: {
+        url: "https://www.cdc.gov/nchs/w2w/maine.htm",
+        authority:
+          "Maine Center for Disease Control and Prevention, Vital Records, and municipal clerks",
+        record:
+          "Request a certified copy of the marriage certificate from the state office or the municipal clerk who holds the record.",
+        access:
+          "Include a copy of government photo ID, plus proof of lineage or a direct and legitimate interest if you are not named on the record.",
+        route:
+          "Send a written request to Maine CDC Vital Records in Augusta, or contact the city or town clerk that holds the marriage record.",
+        detail:
+          "The state office holds marriages since 1923, the State Archives holds 1892 to 1922, and earlier ones stay with the municipality.",
+        sourceChecked: "11/29/2026",
+        extra: [
+          [
+            "City of Auburn: birth, marriage and death records",
+            "https://www.auburnmaine.gov/departments/city_clerk/birth_marriage_death_records.php",
+          ],
+        ],
+      },
+      divorce: {
+        url: "https://www.courts.maine.gov/help/records.html",
+        authority:
+          "The clerk of the Maine court where the divorce was heard, and Maine CDC Vital Records",
+        record:
+          "Request a copy of the divorce judgment from the court clerk, or a state divorce record from Maine CDC Vital Records.",
+        access:
+          "Check the court’s and the state office’s current eligibility and identification requirements before you request a copy.",
+        route:
+          "Contact the clerk’s office of the court that heard the case, or mail a Records Search Request to the Judicial Branch Service Center.",
+        detail:
+          "Municipal clerks do not issue divorce records, and older court files may be paper records not kept at the courthouse.",
+        sourceChecked: "11/29/2026",
+        extra: [["CDC: Maine record offices", "https://www.cdc.gov/nchs/w2w/maine.htm"]],
+      },
+    },
+  },
+  "district-of-columbia": {
+    name: "District of Columbia",
+    records: {
+      birth: {
+        url: "https://dchealth.dc.gov/service/birth-certificates",
+        authority: "DC Health, Vital Records Division",
+        record:
+          "Request a certified copy of the birth certificate; DC birth records stay restricted until 125 years after the birth.",
+        access:
+          "Check that you are the registrant aged 18 or over, a named parent, an adult child or sibling, a grandparent, guardian or legal representative.",
+        route:
+          "Order online, by phone or by mail, or use the walk-up kiosks at the Vital Records Division on Shannon Place SE.",
+        detail:
+          "DC Vital Records holds birth certificates back to August 1874, and spouses, aunts, uncles and cousins are not entitled to copies.",
+        sourceChecked: "11/29/2026",
+        extra: [
+          ["DC Health: vital records overview", "https://dchealth.dc.gov/service/vital-records"],
+        ],
+      },
+      death: {
+        url: "https://dchealth.dc.gov/service/death-certificates",
+        authority: "DC Health, Vital Records Division",
+        record:
+          "Request a certified copy of the death certificate; DC death records stay restricted until 75 years after the death.",
+        access:
+          "Check that you are a named spouse, domestic partner or parent, an adult child, grandchild, sibling or grandparent, or have proof of legal need.",
+        route:
+          "Order online, by phone or by mail, or use the walk-up kiosks at the Vital Records Division on Shannon Place SE.",
+        detail:
+          "DC Vital Records holds death certificates back to August 1874, and the DC Archives can give unofficial copies of 1874 to 1945 records.",
+        sourceChecked: "11/29/2026",
+        extra: [
+          ["DC Health: vital records overview", "https://dchealth.dc.gov/service/vital-records"],
+        ],
+      },
+      marriage: {
+        url: "https://www.cdc.gov/nchs/w2w/dc.htm",
+        authority: "DC Superior Court, Marriage Bureau",
+        record:
+          "Request a certified copy of the marriage record from the DC Superior Court Marriage Bureau rather than DC Health Vital Records.",
+        access:
+          "Check the Marriage Bureau’s current eligibility and identification requirements before you request a copy.",
+        route:
+          "Contact the DC Superior Court Marriage Bureau by email or phone, or at the courthouse at 500 Indiana Avenue NW.",
+        detail:
+          "DC Health’s vital records office handles births and deaths, so send marriage record requests to the Superior Court instead.",
+        sourceChecked: "11/29/2026",
+        extra: [
+          ["US District Court for DC: court records", "https://www.dcd.uscourts.gov/court-records"],
+        ],
+      },
+      divorce: {
+        url: "https://www.cdc.gov/nchs/w2w/dc.htm",
+        authority: "DC Superior Court, Family Court, and the US District Court for older divorces",
+        record:
+          "Request a certified copy of the divorce decree from the court that granted it rather than from DC Health Vital Records.",
+        access:
+          "Check the court’s current eligibility and identification requirements before you request a copy.",
+        route:
+          "Contact DC Superior Court Family Court for recent decrees, or the US District Court records department for older ones.",
+        detail:
+          "Divorces granted before the late 1950s may be held by the US District Court, so check which court covers the year of the divorce.",
+        sourceChecked: "11/29/2026",
+        extra: [
+          ["US District Court for DC: court records", "https://www.dcd.uscourts.gov/court-records"],
+        ],
+      },
+    },
+  },
 } as const;

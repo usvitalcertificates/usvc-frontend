@@ -18,8 +18,13 @@ const RELATED_TOPICS: Record<string, string[]> = {
     "apostille-birth-certificate",
     "replace-birth-certificate",
     "birth-certificate-correction",
+    "birth-certificate-for-passport",
   ],
-  death: ["how-to-get-death-certificate", "death-certificate-cost"],
+  death: [
+    "how-to-get-death-certificate",
+    "death-certificate-cost",
+    "certified-vs-informational-copy",
+  ],
   marriage: ["replace-marriage-certificate", "marriage-license-vs-certificate"],
   divorce: ["copy-of-divorce-decree"],
 };

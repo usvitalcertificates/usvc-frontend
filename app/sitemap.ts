@@ -24,8 +24,8 @@ const STATIC_PATHS = [
 ];
 
 /**
- * Single-file sitemap at /sitemap.xml (P0 SEO). 242 indexable URLs:
- * 50 state hubs, 172 state guides, 9 topic guides, the guide directory and
+ * Single-file sitemap at /sitemap.xml (P0 SEO). 272 indexable URLs:
+ * 50 state hubs, 200 state guides, 11 topic guides, the guide directory and
  * 10 static pages.
  * Order pages are noindex, follow and deliberately excluded so crawl
  * priority stays on hubs and guides.

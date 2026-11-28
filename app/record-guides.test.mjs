@@ -57,8 +57,24 @@ const expected = [
   "new-hampshire",
   "rhode-island",
   "kansas",
+  "minnesota",
+  "wisconsin",
+  "kentucky",
+  "alabama",
+  "montana",
+  "maine",
+  "district-of-columbia",
 ];
 // States researched in the November batches carry their own source-check date.
+const NOVEMBER_29_STATES = new Set([
+  "minnesota",
+  "wisconsin",
+  "kentucky",
+  "alabama",
+  "montana",
+  "maine",
+  "district-of-columbia",
+]);
 const NOVEMBER_28_STATES = new Set([
   "south-carolina",
   "louisiana",
@@ -86,9 +102,9 @@ const NOVEMBER_STATES = new Set([
   "hawaii",
   "north-dakota",
 ]);
-test("129 death, marriage and divorce guides cover 43 states", () => {
+test("150 death, marriage and divorce guides cover 50 jurisdictions", () => {
   assert.deepEqual(Object.keys(RECORD_GUIDE_DATA).sort(), expected.toSorted());
-  assert.equal(expected.length * RECORD_GUIDE_TYPES.length, 129);
+  assert.equal(expected.length * RECORD_GUIDE_TYPES.length, 150);
 });
 for (const state of expected)
   for (const certificate of RECORD_GUIDE_TYPES) {
@@ -99,11 +115,13 @@ for (const state of expected)
       assert.ok(content.metaDescription.length >= 25 && content.metaDescription.length <= 150);
       assert.equal(
         content.sourceChecked,
-        NOVEMBER_28_STATES.has(state)
-          ? "11/28/2026"
-          : NOVEMBER_STATES.has(state)
-            ? "11/27/2026"
-            : "10/27/2026",
+        NOVEMBER_29_STATES.has(state)
+          ? "11/29/2026"
+          : NOVEMBER_28_STATES.has(state)
+            ? "11/28/2026"
+            : NOVEMBER_STATES.has(state)
+              ? "11/27/2026"
+              : "10/27/2026",
       );
       assert.equal(content.sections.length, 10);
       assert.equal(new Set(content.sections.map((s) => s.id)).size, 10);
@@ -123,7 +141,7 @@ for (const state of expected)
   }
 test("invalid states and unsupported guide types have no fallback content", () => {
   for (const [state, type] of [
-    ["alabama", "death-certificate"],
+    ["vermont", "death-certificate"],
     ["California", "death-certificate"],
     ["constructor", "death-certificate"],
     ["california", "birth-certificate"],
