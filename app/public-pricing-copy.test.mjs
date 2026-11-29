@@ -6,24 +6,24 @@ import { URL } from "node:url";
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 const PRICE = /\$(?:149|64|85|70|79|12)(?:\.00)?(?![0-9])/;
 
-const guideContentDir = "app/guides/[state]/birth-certificate/content";
+const guideContentDir = "app/(site)/guides/[state]/birth-certificate/content";
 const guideContentFiles = readdirSync(new URL(`../${guideContentDir}/`, import.meta.url))
   .filter((name) => name.endsWith(".ts"))
   .map((name) => `${guideContentDir}/${name}`);
 
 const publicCopy = [
-  "app/state/[state]/page.tsx",
-  "app/guides/[state]/birth-certificate/guide-content.ts",
-  "app/guides/[state]/birth-certificate/page.tsx",
+  "app/(site)/state/[state]/page.tsx",
+  "app/(site)/guides/[state]/birth-certificate/guide-content.ts",
+  "app/(site)/guides/[state]/birth-certificate/page.tsx",
   ...guideContentFiles,
-  "app/faq/faq-data.ts",
-  "app/page.tsx",
-  "app/find-your-state/page.tsx",
-  "app/guides/topic-guides.ts",
-  "app/guides/topic-page.tsx",
-  "app/guides/record-guide-content.ts",
-  "app/guides/record-guide-data.ts",
-  "app/guides/page.tsx",
+  "app/(site)/faq/faq-data.ts",
+  "app/(site)/page.tsx",
+  "app/(site)/find-your-state/page.tsx",
+  "app/(site)/guides/topic-guides.ts",
+  "app/(site)/guides/topic-page.tsx",
+  "app/(site)/guides/record-guide-content.ts",
+  "app/(site)/guides/record-guide-data.ts",
+  "app/(site)/guides/page.tsx",
 ];
 
 test("public marketing copy does not publish USVC prices", () => {
@@ -40,8 +40,8 @@ test("public marketing copy does not publish USVC prices", () => {
 
 test("the order form remains the only price surface", () => {
   for (const file of [
-    "app/state/[state]/[certificate]/copy-quantity.tsx",
-    "app/state/[state]/[certificate]/order-form.tsx",
+    "app/(site)/state/[state]/[certificate]/copy-quantity.tsx",
+    "app/(site)/state/[state]/[certificate]/order-form.tsx",
     "lib/form-config.ts",
   ]) {
     assert.match(read(file), PRICE, `${file} should show the approved price`);

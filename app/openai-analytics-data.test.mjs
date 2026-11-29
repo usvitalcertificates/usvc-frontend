@@ -6,12 +6,12 @@ import {
   isOpenAIProductionHost,
   orderCreatedData,
   publicPageId,
-} from "./openai-analytics-data.ts";
+} from "./(site)/openai-analytics-data.ts";
 import {
   googleAdsPurchaseData,
   googleAdsPurchaseStorageKey,
   isGoogleAdsProductionHost,
-} from "./google-ads-analytics-data.ts";
+} from "./(site)/google-ads-analytics-data.ts";
 import { BIRTH_GUIDE_SOURCES, CERTIFICATE_SLUGS, INDEXABLE_STATES } from "../lib/seo.ts";
 
 test("allows only the two public production hosts", () => {
