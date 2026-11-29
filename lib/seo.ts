@@ -130,6 +130,19 @@ export const BIRTH_GUIDE_SOURCES: Record<string, { state: string; url: string }>
   },
   "rhode-island": { state: "Rhode Island", url: "https://www.cdc.gov/nchs/w2w/rhode_island.htm" },
   kansas: { state: "Kansas", url: "https://www.cdc.gov/nchs/w2w/kansas.htm" },
+  minnesota: { state: "Minnesota", url: "https://www.cdc.gov/nchs/w2w/minnesota.htm" },
+  wisconsin: { state: "Wisconsin", url: "https://www.dhs.wisconsin.gov/vitalrecords/record.htm" },
+  kentucky: { state: "Kentucky", url: "https://www.cdc.gov/nchs/w2w/kentucky.htm" },
+  alabama: {
+    state: "Alabama",
+    url: "https://www.alabamapublichealth.gov/vitalrecords/birth-certificates.html",
+  },
+  montana: { state: "Montana", url: "https://dphhs.mt.gov/VitalRecords/BirthDeathCertificates" },
+  maine: { state: "Maine", url: "https://www.cdc.gov/nchs/w2w/maine.htm" },
+  "district-of-columbia": {
+    state: "District of Columbia",
+    url: "https://dchealth.dc.gov/service/birth-certificates",
+  },
   california: {
     state: "California",
     url: "https://www.cdph.ca.gov/Programs/CHSI/Pages/Vital-Records-Obtaining-Certified-Copies-of-Birth-Records.aspx",
@@ -263,10 +276,10 @@ export function titleCase(value: string) {
 // Static pages: social metadata update (2026-10-27). State hubs and guides:
 // search title/description rewrite (2026-11-27). These describe page modifications, not the date official sources were checked.
 export const SITEMAP_STATIC_LAST_MODIFIED = "2026-10-27";
-export const SITEMAP_STATES_LAST_MODIFIED = "2026-11-27";
+export const SITEMAP_STATES_LAST_MODIFIED = "2026-11-29";
 export const SITEMAP_ORDERS_LAST_MODIFIED = "2026-10-21";
-export const SITEMAP_GUIDES_LAST_MODIFIED = "2026-11-27";
-export const SITEMAP_TOPICS_LAST_MODIFIED = "2026-11-27";
+export const SITEMAP_GUIDES_LAST_MODIFIED = "2026-11-29";
+export const SITEMAP_TOPICS_LAST_MODIFIED = "2026-11-29";
 
 /**
  * P1 SEO: cert-type content slots so the 200 order pages and 50 state

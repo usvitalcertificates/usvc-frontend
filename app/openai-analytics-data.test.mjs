@@ -87,6 +87,7 @@ test("SEO inventory contains canonical application and pilot guide coverage", ()
     "divorce-certificate",
   ]);
   assert.deepEqual(Object.keys(BIRTH_GUIDE_SOURCES).sort(), [
+    "alabama",
     "alaska",
     "arizona",
     "arkansas",
@@ -94,6 +95,7 @@ test("SEO inventory contains canonical application and pilot guide coverage", ()
     "colorado",
     "connecticut",
     "delaware",
+    "district-of-columbia",
     "florida",
     "georgia",
     "hawaii",
@@ -102,12 +104,16 @@ test("SEO inventory contains canonical application and pilot guide coverage", ()
     "indiana",
     "iowa",
     "kansas",
+    "kentucky",
     "louisiana",
+    "maine",
     "maryland",
     "massachusetts",
     "michigan",
+    "minnesota",
     "mississippi",
     "missouri",
+    "montana",
     "nebraska",
     "nevada",
     "new-hampshire",
@@ -130,6 +136,7 @@ test("SEO inventory contains canonical application and pilot guide coverage", ()
     "virginia",
     "washington",
     "west-virginia",
+    "wisconsin",
   ]);
   for (const guide of Object.values(BIRTH_GUIDE_SOURCES)) assert.match(guide.url, /^https:\/\//);
 });

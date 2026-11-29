@@ -2,6 +2,10 @@
 
 Updated: 2026-10-22. This is the implementation checklist for the October 21 audit and its Search Console follow-up. `Merged` describes Git status, not proof of production rollout. Only a live deployment check closes a live-site issue.
 
+## Content batch 8: last seven jurisdictions and two topic guides — November 29
+
+Completes guide coverage for all 50 indexable jurisdictions: Minnesota, Wisconsin, Kentucky, Alabama, Montana, Maine, District of Columbia. Topics: birth certificate for a passport and certified vs informational copies. Before release, manually confirm health.state.mn.us, chfs.ky.gov, maine.gov and dccourts.gov (blocked during research), the Kentucky divorce office (CDC says county court clerk; SSA and the guide say circuit court clerk), and the DC divorce year cutoff (CDC and the federal court disagree, so the guide states it generically). After release, request indexing for the 30 new URLs.
+
 ## Content batch 7: seven jurisdictions and two topic guides — November 28
 
 Connecticut (91 hub impressions), Puerto Rico (79), New Mexico (74), Mississippi (61), New Hampshire (60), Rhode Island (46), Kansas (37). Topics: birth certificate correction/amendment (NY-heavy queries) and marriage license vs certificate (32 queries). Before release, manually confirm salud.pr.gov, sos.nh.gov, health.ri.gov, kdhe.ks.gov and nmhealth.org (blocked or non-.gov during research). After release, request indexing for the 30 new URLs. Seven low-demand jurisdictions remain without guides.
