@@ -6,22 +6,22 @@ import { URL } from "node:url";
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 
 const guides = {
-  california: "app/guides/[state]/birth-certificate/content/california.ts",
-  texas: "app/guides/[state]/birth-certificate/content/texas.ts",
-  florida: "app/guides/[state]/birth-certificate/content/florida.ts",
-  "new-york": "app/guides/[state]/birth-certificate/content/new-york.ts",
-  pennsylvania: "app/guides/[state]/birth-certificate/content/pennsylvania.ts",
-  illinois: "app/guides/[state]/birth-certificate/content/illinois.ts",
-  ohio: "app/guides/[state]/birth-certificate/content/ohio.ts",
-  georgia: "app/guides/[state]/birth-certificate/content/georgia.ts",
-  "north-carolina": "app/guides/[state]/birth-certificate/content/north-carolina.ts",
-  michigan: "app/guides/[state]/birth-certificate/content/michigan.ts",
-  "new-jersey": "app/guides/[state]/birth-certificate/content/new-jersey.ts",
-  virginia: "app/guides/[state]/birth-certificate/content/virginia.ts",
-  washington: "app/guides/[state]/birth-certificate/content/washington.ts",
+  california: "app/(site)/guides/[state]/birth-certificate/content/california.ts",
+  texas: "app/(site)/guides/[state]/birth-certificate/content/texas.ts",
+  florida: "app/(site)/guides/[state]/birth-certificate/content/florida.ts",
+  "new-york": "app/(site)/guides/[state]/birth-certificate/content/new-york.ts",
+  pennsylvania: "app/(site)/guides/[state]/birth-certificate/content/pennsylvania.ts",
+  illinois: "app/(site)/guides/[state]/birth-certificate/content/illinois.ts",
+  ohio: "app/(site)/guides/[state]/birth-certificate/content/ohio.ts",
+  georgia: "app/(site)/guides/[state]/birth-certificate/content/georgia.ts",
+  "north-carolina": "app/(site)/guides/[state]/birth-certificate/content/north-carolina.ts",
+  michigan: "app/(site)/guides/[state]/birth-certificate/content/michigan.ts",
+  "new-jersey": "app/(site)/guides/[state]/birth-certificate/content/new-jersey.ts",
+  virginia: "app/(site)/guides/[state]/birth-certificate/content/virginia.ts",
+  washington: "app/(site)/guides/[state]/birth-certificate/content/washington.ts",
 };
 
-const registeredGuides = read("app/guides/[state]/birth-certificate/guide-content.ts");
+const registeredGuides = read("app/(site)/guides/[state]/birth-certificate/guide-content.ts");
 
 for (const [slug, file] of Object.entries(guides)) {
   test(`${slug} has a complete, registered guide`, () => {
