@@ -48,9 +48,9 @@ export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const staffArea = pathname === "/auth" || pathname === "/staff" || pathname.startsWith("/staff/");
   /**
-   * Root of a staff host serves the queue, but the layout picks its chrome
-   * from this flag — a bare rewrite would first-paint the public
-   * header/footer and stick it there across the client-side bounce to /auth.
+   * Root of a staff host serves the queue. Chrome now comes from the
+   * `(staff)` route-group layout, not this flag; the flag and noindex header
+   * are kept for the staff-area response contract.
    */
   const rewriteToStaff = () => {
     const headers = new Headers(request.headers);

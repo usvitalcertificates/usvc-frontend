@@ -1,6 +1,6 @@
 import { GUIDE_INVENTORY } from "@/lib/guide-inventory";
 import { SITE_URL } from "@/lib/seo";
-import { TOPIC_GUIDES } from "../guides/topic-guides";
+import { TOPIC_GUIDES } from "../(site)/guides/topic-guides";
 
 export const dynamic = "force-static";
 

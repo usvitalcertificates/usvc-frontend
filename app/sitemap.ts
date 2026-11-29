@@ -1,6 +1,6 @@
 import { GUIDE_INVENTORY } from "@/lib/guide-inventory";
 import type { MetadataRoute } from "next";
-import { TOPIC_GUIDE_SLUGS } from "./guides/topic-guides";
+import { TOPIC_GUIDE_SLUGS } from "./(site)/guides/topic-guides";
 import {
   INDEXABLE_STATES,
   SITEMAP_GUIDES_LAST_MODIFIED,

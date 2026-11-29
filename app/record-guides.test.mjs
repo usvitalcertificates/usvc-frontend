@@ -3,10 +3,10 @@ import { URL } from "node:url";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { stripTypeScriptTypes } from "node:module";
-import { RECORD_GUIDE_DATA } from "./guides/record-guide-data.ts";
+import { RECORD_GUIDE_DATA } from "./(site)/guides/record-guide-data.ts";
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 // Exercise the actual content builder with its reviewed data in Node's strip-types runner.
-const builder = stripTypeScriptTypes(read("app/guides/record-guide-content.ts")).replace(
+const builder = stripTypeScriptTypes(read("app/(site)/guides/record-guide-content.ts")).replace(
   /import \{ RECORD_GUIDE_DATA \} from "\.\/record-guide-data";/,
   `const RECORD_GUIDE_DATA = ${JSON.stringify(RECORD_GUIDE_DATA)};`,
 );
@@ -184,7 +184,7 @@ test("seven additional birth articles use the reviewed state facts", () => {
     assert.doesNotMatch(JSON.stringify(content), /deceased person|Both parties|marriage date/);
   }
   assert.match(
-    read("app/guides/[state]/birth-certificate/guide-content.ts"),
+    read("app/(site)/guides/[state]/birth-certificate/guide-content.ts"),
     /getAdditionalBirthGuideContent\(state\)/,
   );
 });
