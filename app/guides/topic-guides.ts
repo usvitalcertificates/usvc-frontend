@@ -1107,6 +1107,275 @@ export const TOPIC_GUIDES: Record<string, TopicGuide> = {
       { label: "How to get a copy of a divorce decree", href: "/guides/copy-of-divorce-decree" },
     ],
   },
+  "birth-certificate-for-passport": {
+    slug: "birth-certificate-for-passport",
+    metaTitle: "Birth Certificate for a Passport: What Qualifies",
+    metaDescription:
+      "Which U.S. birth certificate a passport application needs: the details it must show, the photocopy rule, and what to do if no birth record exists.",
+    h1: "What Birth Certificate Do You Need for a U.S. Passport?",
+    subtitle:
+      "Check that your birth certificate meets the State Department’s requirements before you apply.",
+    breadcrumb: "Birth certificate for passport",
+    intro: [
+      "If you were born in the United States, a U.S. birth certificate is the most common proof of citizenship for a first passport. The U.S. Department of State asks for an original or certified copy that meets a specific list of requirements, so not every document called a birth certificate will qualify.",
+      "You also submit a photocopy of the certificate with your application. Before you apply, compare your certificate with the requirements below and order a new certified copy from the state where you were born if yours falls short.",
+    ],
+    quickFacts: [
+      { label: "Document type", value: "Original or certified copy of a U.S. birth certificate" },
+      { label: "Issued by", value: "The city, county, or state of birth" },
+      {
+        label: "Must show",
+        value:
+          "Full names of you and your parents, date and place of birth, registrar signature and seal",
+      },
+      {
+        label: "Filing date",
+        value: "Filed with the registrar within one year of birth, or add secondary evidence",
+      },
+      {
+        label: "Also submit",
+        value: "A photocopy of the front, and the back if it has printed information",
+      },
+    ],
+    sections: [
+      {
+        id: "requirements",
+        heading: "What the State Department requires",
+        paragraphs: [
+          "The instructions for Form DS-11 say a U.S. birth certificate used as proof of citizenship must meet all of the following requirements:",
+        ],
+        bullets: [
+          "Issued by the city, county, or state of birth.",
+          "Lists your full name, date of birth, and birthplace.",
+          "Lists your parent(s)’ full names.",
+          "Lists the date it was filed with the registrar’s office, which must be within one year of birth.",
+          "Shows the registrar’s signature and the seal of the issuing authority.",
+          "Lists your sex at birth, as stated in the current DS-11 instructions.",
+        ],
+        note: "Requirements can change. Check the current DS-11 instructions and the State Department’s passport pages before you apply.",
+      },
+      {
+        id: "photocopy",
+        heading: "Original, certified copy, and photocopy",
+        paragraphs: [
+          "Submit the original or a certified copy along with a photocopy of the front, plus the back if it has printed information. The State Department returns your evidence if it is not damaged, altered, or forged, but photocopies are not returned.",
+          "If your certificate is lost or damaged, order a new certified copy from the vital records office in the state where you were born.",
+        ],
+        links: [
+          {
+            label: "How to replace a birth certificate",
+            href: "/guides/replace-birth-certificate",
+          },
+          { label: "All state certificate guides", href: "/guides" },
+        ],
+      },
+      {
+        id: "documents-that-fall-short",
+        heading: "Documents that may not meet the requirements",
+        bullets: [
+          "Abstract or short-form certificates that leave out required details, such as parent names or the filing date.",
+          "Hospital birth records, which the DS-11 instructions list only as secondary evidence, not as a birth certificate.",
+          "Plain photocopies or uncertified copies without the registrar’s signature and seal.",
+        ],
+        links: [
+          {
+            label: "Abstract vs full certified birth certificate",
+            href: "/guides/abstract-birth-certificate",
+          },
+        ],
+      },
+      {
+        id: "no-record",
+        heading: "Delayed birth certificates and no birth record",
+        paragraphs: [
+          "If your birth certificate was filed more than one year after your birth, or if no birth record exists, the DS-11 instructions allow secondary evidence. When there is no record on file, submit a registrar’s letter stating that, along with a combination of early records that show your name, birthdate or birthplace, and the issuing office’s seal or certification where customary.",
+        ],
+        bullets: [
+          "A hospital birth record.",
+          "An early baptismal or circumcision certificate.",
+          "Early census, school, medical, or family Bible records.",
+          "Insurance files or published birth announcements.",
+          "Notarized affidavits (or Form DS-10) from older blood relatives who know of your birth, alongside some of the records above.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Can I use a photocopy of my birth certificate for a passport?",
+        answer:
+          "No. You must submit the original or a certified copy. You also include a separate photocopy of it, which the State Department keeps.",
+      },
+      {
+        question: "Will I get my birth certificate back?",
+        answer:
+          "The DS-11 instructions say evidence that is not damaged, altered, or forged is returned to you, and it may arrive in a separate mailing from your passport. Photocopies are not returned.",
+      },
+      {
+        question: "Is a short-form or abstract birth certificate accepted?",
+        answer:
+          "Only if it shows every required detail, including parent names, the filing date, and the registrar’s signature and seal. If yours does not, order a full certified copy from the state of birth.",
+      },
+      {
+        question: "What if my birth was registered late or there is no record?",
+        answer:
+          "You can submit secondary evidence, such as early school, medical, or baptismal records. If no record exists, include a letter from the registrar stating that no birth record is on file.",
+      },
+      {
+        question: "Can USVC help me get a birth certificate for my passport?",
+        answer:
+          "Yes, in states where we accept birth certificate requests. USVC is an independent service, not a government agency, and does not handle passport applications. You can also apply directly with the official vital records office.",
+      },
+    ],
+    sources: [
+      {
+        label: "U.S. Department of State: Form DS-11 and instructions",
+        href: "https://eforms.state.gov/Forms/ds11_pdf.pdf",
+      },
+      {
+        label: "USA.gov: apply for an adult passport",
+        href: "https://www.usa.gov/apply-adult-passport",
+      },
+      { label: "USA.gov: birth certificates", href: "https://www.usa.gov/birth-certificate" },
+    ],
+    sourceChecked: "11/29/2026",
+    related: [
+      {
+        label: "Abstract vs full certified birth certificate",
+        href: "/guides/abstract-birth-certificate",
+      },
+      { label: "How to replace a birth certificate", href: "/guides/replace-birth-certificate" },
+    ],
+  },
+  "certified-vs-informational-copy": {
+    slug: "certified-vs-informational-copy",
+    metaTitle: "Certified vs Informational Copy: Which Do You Need?",
+    metaDescription:
+      "The difference between certified (authorized) and informational copies of vital records, who can order each, and when an informational copy works.",
+    h1: "Certified vs Informational Copy of a Vital Record",
+    subtitle:
+      "Know which version of a birth or death record you can order, and which one the receiving office will accept.",
+    breadcrumb: "Certified vs informational copy",
+    intro: [
+      "Many states issue more than one version of the same vital record. A certified copy, called an authorized copy in California, can be used for legal and identity purposes and is usually limited to the person on the record, close relatives, and others the law allows.",
+      "An informational copy shows the same record but is marked so that it cannot be used to establish identity or, in some states, for any legal purpose. It is often easier to get, but it will not work everywhere.",
+    ],
+    quickFacts: [
+      { label: "Certified / authorized copy", value: "Used for legal and identity purposes" },
+      {
+        label: "Informational copy",
+        value: "Marked as not valid for identity or legal use",
+      },
+      {
+        label: "Who can order certified",
+        value: "The registrant, qualifying relatives, and others allowed by state law",
+      },
+      { label: "Naming varies", value: "States use different names and rules for each version" },
+      {
+        label: "Best first step",
+        value: "Ask the receiving organization which version it accepts",
+      },
+    ],
+    sections: [
+      {
+        id: "california-example",
+        heading: "California: authorized vs informational copies",
+        paragraphs: [
+          "California offers two types of certified copies. An authorized copy can be used to establish the identity of the person on the record. An informational copy contains the same information but carries the legend “Informational, not a valid document to establish identity.” County offices note that both types are considered certified copies.",
+          "To get an authorized copy, the applicant completes a sworn statement, signed before a notary public, declaring that they are eligible. Informational copies are for people who cannot obtain an authorized copy under California law and do not require that sworn statement. Some informational copies have signatures and other details redacted.",
+        ],
+        links: [
+          {
+            label: "California birth certificate guide",
+            href: "/guides/california/birth-certificate",
+          },
+        ],
+      },
+      {
+        id: "other-states",
+        heading: "Other states use different labels",
+        paragraphs: [
+          "The terms differ by state. Washington, for example, issues certified birth certificates on security paper for legal use only to people with a qualifying relationship, while anyone can request a noncertified informational copy watermarked as not usable for legal purposes. Read the guide for the state where the event happened before you order.",
+        ],
+        links: [{ label: "All state certificate guides", href: "/guides" }],
+      },
+      {
+        id: "who-can-order",
+        heading: "Who can usually order each version",
+        bullets: [
+          "Certified or authorized copies: the person named on the record, parents or legal guardians, and other relatives or representatives listed in state law. Proof of identity and relationship is often required.",
+          "Informational copies: in many states, a wider group, sometimes anyone, with fewer identity or relationship requirements.",
+        ],
+        note: "Eligibility rules are set by each state. Confirm on the official page before you apply, especially if you are ordering for someone else.",
+      },
+      {
+        id: "when-each-works",
+        heading: "When each version is accepted",
+        paragraphs: [
+          "A certified or authorized copy is the safer choice for identity and legal uses, such as a passport, benefits, court matters, or an apostille for use abroad. An informational copy may be enough for genealogy, personal records, or an agency that only needs to confirm facts. The Social Security Administration, for example, says it accepts both types of California birth certificates as proof of age.",
+        ],
+        links: [
+          {
+            label: "Birth certificate for a passport",
+            href: "/guides/birth-certificate-for-passport",
+          },
+          {
+            label: "Apostille for a birth certificate",
+            href: "/guides/apostille-birth-certificate",
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Is an informational copy a certified copy?",
+        answer:
+          "In California, yes. Both authorized and informational copies are certified copies, but the informational copy is marked as not valid to establish identity. In other states, such as Washington, the informational copy is noncertified.",
+      },
+      {
+        question: "Can I use an informational copy for a passport?",
+        answer:
+          "Generally no. These uses rely on the record to prove identity or citizenship, so order a certified or authorized copy and confirm the requirement with the receiving agency.",
+      },
+      {
+        question: "Why would I order an informational copy?",
+        answer:
+          "When you are not eligible for an authorized copy, or when you only need the information, such as for family history. Fewer identity and relationship documents are usually required.",
+      },
+      {
+        question: "Do I need a notarized sworn statement in California?",
+        answer:
+          "To get an authorized copy, county offices such as San Mateo require a sworn statement signed before a notary public. Informational copies do not require it.",
+      },
+      {
+        question: "Can USVC help me get a certified copy?",
+        answer:
+          "Yes, in states where we accept requests for that record. USVC is an independent service, not a government agency. You can also apply directly with the official office.",
+      },
+    ],
+    sources: [
+      {
+        label: "San Mateo County Clerk-Recorder: birth certificates",
+        href: "https://smcacre.gov/county-clerk-recorder/birth-certificates",
+      },
+      {
+        label: "Social Security Administration POMS: California birth records",
+        href: "https://secure.ssa.gov/POMS.nsf/lnx/0200308012",
+      },
+      {
+        label: "Washington State DOH: birth records",
+        href: "https://doh.wa.gov/licenses-permits-and-certificates/vital-records/ordering-vital-record/birth-record",
+      },
+      { label: "USA.gov: birth certificates", href: "https://www.usa.gov/birth-certificate" },
+    ],
+    sourceChecked: "11/29/2026",
+    related: [
+      {
+        label: "Abstract vs full certified birth certificate",
+        href: "/guides/abstract-birth-certificate",
+      },
+      { label: "How to replace a birth certificate", href: "/guides/replace-birth-certificate" },
+    ],
+  },
 };
 
 export const TOPIC_GUIDE_SLUGS = Object.keys(TOPIC_GUIDES);
