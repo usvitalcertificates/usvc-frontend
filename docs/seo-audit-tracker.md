@@ -1,6 +1,10 @@
 # SEO, AEO and GEO audit tracker
 
-Updated: 2026-10-22. This is the implementation checklist for the October 21 audit and its Search Console follow-up. `Merged` describes Git status, not proof of production rollout. Only a live deployment check closes a live-site issue.
+Updated: 2026-11-29. This is the implementation checklist for the October 21 audit and its Search Console follow-up. `Merged` describes Git status, not proof of production rollout. Only a live deployment check closes a live-site issue.
+
+## Production status — November 29
+
+All November SEO work is released to `main` and live (release PRs #214, #216, #218, #220, #222, #224, #226). Live sitemap: 272 URLs, all 50 indexable jurisdictions with four guides each, 11 topic guides. Search Console sitemap resubmitted November 29 (272 discovered). Indexing requested: 9 URLs on November 27, 10 on November 29 (quota then exhausted). The remaining 112 new URLs are requested about 10 per day, topic guides and birth guides first. Recheck indexed status and page-level CTR at release +14 and +28 days against the November 25 baseline (90 days: 108 clicks, 30.3k impressions, 0.4% CTR, average position 23.6).
 
 ## Content batch 8: last seven jurisdictions and two topic guides — November 29
 
@@ -88,7 +92,7 @@ Owner-requested change: replace fee paragraphs only inside the state certificate
 | -------------- | ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | P1             | Static rendering of public pages    | Root layout reads `headers()` (staff/recovery flags), so every public page renders per request with no CDN cache (production TTFB 0.37–1.2 s). Fix: separate root layouts for public, staff and recovery routes. Deferred by owner on 2026-11-27.                                      |
 | Deferred       | State-specific content value        | Owner confirmed approved content/service claims; preserve them. No Nebraska content changes are part of the current plan.                                                                                                                                                              |
-| P1             | Guide indexing follow-up            | Fresh indexed-status baseline for the 13 live guides; release contextual links, recheck deployed pages, request indexing once per eligible URL, then inspect at release +7/+14 days. No guarantee of indexing; no automation created.                                                  |
+| P1             | Guide indexing follow-up            | 19 URLs requested by November 29 and 112 queued; continue about 10 per day (topics and birth guides first), then inspect at release +14/+28 days. Requests and sitemap entries do not guarantee indexing.                                                                              |
 | Owner decision | Existing FAQ wording                | Preserve approved copy; no claim review or rewriting requested.                                                                                                                                                                                                                        |
 | P2             | Entity and editorial accountability | Done: `/about` and `/editorial` document legal entity, contact, service limits, sourcing, review/corrections and AI disclosure; Organization has stable `@id`, legal name and social profiles; guides reference it. Keep the review process enforced; no invented credentials/reviews. |
 | Owner decision | Self-contained cost FAQ             | Blocked by the October 22 price disclosure policy (prices only on the order form). Revisit only if the owner changes that policy; AI/answer engines favor self-contained price answers.                                                                                                |
@@ -98,7 +102,7 @@ Owner-requested change: replace fee paragraphs only inside the state certificate
 
 ## Latest local validation
 
-Node 24: formatting, lint, TypeScript, production build and **23/23 tests passed**. `npm run test:seo` passed all 268 public pages plus social images, robots/llms links, private/environment noindex, canonical-free 404s with crawler/browser user agents, unavailable notices and legacy redirects. Current branch: `feat/pa-il-oh-birth-guides`; not deployed. Technical cleanup merged through PR 155. Expanded guide-link, font-preload, two-hop graph and image-byte checks pass; see [current report](guide-discovery-mobile-2026-10-21.md). The preceding social/discovery batch is merged through PR 153; production rollout is not asserted. Mobile production measurements describe the live site at measurement time, not deployment of these local fixes. See [mobile performance](mobile-performance-2026-10-21.md).
+November 29 (batch 8, PR #225): Node 24 formatting, lint, TypeScript, **223/223 tests**, production build and `npm run test:seo` across all **272** public pages (social images, robots/llms links, related-topic links, private/environment noindex, canonical-free 404s with crawler/browser user agents, unavailable notices and legacy redirects). Released to production through PR #226 and spot-checked live. Mobile production measurements in [mobile performance](mobile-performance-2026-10-21.md) describe the live site in October and have not been re-run.
 
 ## Search Console baseline
 
