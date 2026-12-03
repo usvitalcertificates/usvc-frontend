@@ -51,7 +51,7 @@ function guideMetaDescription(
 }
 
 /** An authority name as it reads after "issued by": "the Virginia Department…". */
-function midSentence(authority: string): string {
+export function midSentence(authority: string): string {
   if (/^(The|Town) /.test(authority)) return authority[0].toLowerCase() + authority.slice(1);
   return /^DC Health/.test(authority) ? authority : `the ${authority}`;
 }

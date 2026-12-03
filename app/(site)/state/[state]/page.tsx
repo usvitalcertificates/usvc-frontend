@@ -21,6 +21,8 @@ import {
 import { titleStateName, withArticle } from "@/lib/grammar";
 import { STATES } from "@/lib/states";
 import { PageHeader } from "../../usvc-ui";
+import { midSentence } from "@/app/(site)/guides/record-guide-content";
+import { getHubRecordOffices } from "./record-offices";
 
 const CERTIFICATES = [
   {
@@ -85,7 +87,7 @@ export async function generateMetadata({
     "description",
     unavailable
       ? `Find ${name} birth, death, marriage and divorce records. Explore certificate options, official sources and USVC application assistance.`
-      : `Order ${name} ${types} certificates online with guided review, or find the official vital records office.`,
+      : `Order ${titleStateName(name)} ${types} certificates online, or see which official office holds each record and how to request it.`,
   );
   return {
     title,
@@ -111,7 +113,24 @@ export default async function StatePage({ params }: { params: Promise<{ state: s
   const guide = BIRTH_GUIDE_SOURCES[state];
   const url = `${SITE_URL}/state/${state}`;
   const certUses = CERTIFICATES.map((cert) => CERTIFICATE_DETAILS[cert.slug].uses);
+  // Office details reuse the reviewed guide data; none for VT/WY.
+  const offices = getHubRecordOffices(state);
+  const officeOf = (kind: string) => offices.find((office) => office.kind === kind)?.authority;
+  const officeFaqs =
+    offices.length === 4
+      ? [
+          {
+            q: `Where do I get ${name} vital records?`,
+            a: `It depends on the record. ${name} birth certificates come from ${midSentence(officeOf("birth")!)}; death certificates from ${midSentence(officeOf("death")!)}; marriage records from ${midSentence(officeOf("marriage")!)}; and divorce records from ${midSentence(officeOf("divorce")!)}. Each office sets its own eligibility and ordering rules.`,
+          },
+          {
+            q: `Can I order ${name} vital records online?`,
+            a: `Many offices accept online orders on their own website or through a provider linked from their official page, while others accept only mail or in-person requests. Check the official page for each record type on this page. You can also start a guided request with USVC, an independent assistance service, using the buttons above.`,
+          },
+        ]
+      : [];
   const faqs = [
+    ...officeFaqs,
     {
       q: `How do I request ${withArticle(name)} vital record with USVC?`,
       a: `Choose ${divorceUnavailable ? "an available certificate type" : "one of the four certificate types"} above, complete the guided ${name} application (most people finish in about 10 minutes), and submit payment. We review your information for missing details, file it with the issuing agency, and you track the request online.`,
@@ -189,7 +208,7 @@ export default async function StatePage({ params }: { params: Promise<{ state: s
           <p className="state-intro">
             {name} vital records, including birth, death, marriage, and divorce certificates, are
             issued under {name === "District of Columbia" ? "District" : "state"} rules, so the
-            agency holding your record depends on where the event happened, not where you live now.
+            agency holding your record depends on where the event happened, not where you live now.{" "}
             {divorceUnavailable
               ? "Below you can start a guided California birth, death, or marriage request with USVC review and online tracking. Divorce certificates are not available through our online service in any California county."
               : `Below you can start a guided ${name} request for any of the four record types with USVC review and online tracking.`}
@@ -270,6 +289,51 @@ export default async function StatePage({ params }: { params: Promise<{ state: s
               </article>
             ))}
           </div>
+
+          {offices.length ? (
+            <section className="state-offices" aria-labelledby="state-offices-heading">
+              <h2 id="state-offices-heading">Where {name} vital records are kept</h2>
+              <p>
+                Each type of {name} record can be held by a different office. Use this summary to
+                find the right one, then check its official page for current requirements, fees and
+                ordering options.
+              </p>
+              <div className="info-grid">
+                {offices.map((office) => (
+                  <section key={office.kind} className="info-card">
+                    <h3>
+                      {name} {office.kind} certificates
+                    </h3>
+                    <p>
+                      <strong>Issued by:</strong> {office.authority}
+                    </p>
+                    <p>
+                      <strong>Where to request:</strong> {office.route}
+                    </p>
+                    {office.detail ? (
+                      <p>
+                        <strong>Good to know:</strong> {office.detail}
+                      </p>
+                    ) : null}
+                    <p>
+                      <Link className="guide-link" href={office.guideHref}>
+                        {name} {office.kind} certificate guide
+                      </Link>
+                      {" · "}
+                      <a
+                        className="guide-link"
+                        href={office.officialUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Official {office.kind}-record page
+                      </a>
+                    </p>
+                  </section>
+                ))}
+              </div>
+            </section>
+          ) : null}
 
           <div className="state-benefits">
             <ul className="assurance-list">
