@@ -12,14 +12,16 @@ const TEXAS_CORRECTIONS_URL =
 const TEXAS_APOSTILLE_URL =
   "https://www.dshs.texas.gov/vital-statistics/birth-records/records-foreign-governments-apostille";
 const TEXAS_FEES_URL = "https://www.dshs.texas.gov/vital-statistics/costs-fees";
+const TEXAS_ONLINE_URL = "https://www.dshs.texas.gov/vs/order/online.aspx";
+const TEXAS_MAIL_URL = "https://www.dshs.texas.gov/vs/order/mail-in-person.aspx";
 
 export const TEXAS_GUIDE: BirthGuideContent = {
   stateName: "Texas",
-  metaTitle: "Texas Birth Certificate: Long or Short Form Copy",
+  metaTitle: "Texas Birth Certificate: How to Order a Copy Online",
   metaDescription:
-    "How to get a Texas birth certificate: long vs short form, who may order, acceptable ID, state or local offices, corrections, and USVC help.",
+    "How to get a Texas birth certificate: order online at Texas.gov, by mail or in person, replace a lost copy, long vs short form, and ID rules.",
   subtitle:
-    "Choose the right Texas record type, confirm who may order it, prepare acceptable identification, and use the official DSHS resources.",
+    "Order a Texas birth certificate online, by mail, in person or from a local office, replace a lost copy, and choose the right record type.",
   intro: [
     "Texas birth records are held by the Department of State Health Services, and certified copies are available through the state or through local vital record offices. The record type you choose matters: a long form and a short form contain different information and are accepted for different purposes.",
     "This guide explains the main decision points, the identification the state asks for, and how USVC can help you prepare a complete request. The official Texas DSHS pages remain the source of truth for current requirements.",
@@ -96,14 +98,35 @@ export const TEXAS_GUIDE: BirthGuideContent = {
     },
     {
       id: "state-or-local",
-      heading: "State office or local vital record office?",
+      heading: "How to order: online, by mail, in person or locally",
       paragraphs: [
-        "Texas DSHS offers online ordering through Texas.gov, mail service, and in-person service at its Austin headquarters. Local vital record offices can also issue birth records and may be more convenient depending on where you live.",
-        "The birth county is the key detail when you look for a local office. If the birth occurred outside Texas, request the record from the state or country where the birth happened.",
+        "Texas DSHS Vital Statistics offers four ways to get a certified birth certificate. Choose the one that fits where you live and how you can prove your identity.",
+      ],
+      bullets: [
+        "Online: DSHS directs online orders to Texas.gov. A Texas resident can order their own certificate or an immediate family member's; a non-Texas resident can order their own, or their child's if listed as a parent. The online identity check asks for your driver's license or state ID number, your Social Security number, and your relationship to the person on the record.",
+        "By mail: send a notarized application, a photocopy of your identification, and a check or money order payable to DSHS Vital Statistics to the address DSHS publishes.",
+        "In person in Austin: bring your original identification and payment to the DSHS Vital Statistics headquarters during its office hours.",
+        "Local offices: county and city vital record offices issue records for births in their area, and some can issue birth records from anywhere in Texas. Each local office sets its own hours, fees, and procedures.",
+      ],
+      note: "If the birth occurred outside Texas, Texas cannot issue the record. Request it from the state or country where the birth happened.",
+      links: [
+        { label: "Order online through DSHS and Texas.gov", href: TEXAS_ONLINE_URL },
+        { label: "Mail and in-person instructions", href: TEXAS_MAIL_URL },
+        { label: "Find a local Texas vital record office", href: TEXAS_LOCAL_URL },
+      ],
+    },
+    {
+      id: "replace-lost",
+      heading: "Replacing a lost or damaged Texas birth certificate",
+      paragraphs: [
+        "The DSHS birth-records pages do not list a separate replacement product. To replace a lost, stolen, or damaged Texas birth certificate, order a new certified copy through any of the channels above. Every certified copy issued from the record is equally valid.",
+        "Before you reorder, decide which version you need. If the replacement is for a passport, a driver's license in most states, or dual citizenship, Texas says to order the long form.",
       ],
       links: [
-        { label: "Find a local Texas vital record office", href: TEXAS_LOCAL_URL },
-        { label: "Check state request options", href: TEXAS_BIRTH_URL },
+        {
+          label: "How to replace a lost birth certificate",
+          href: "/guides/replace-birth-certificate",
+        },
       ],
     },
     {
@@ -148,6 +171,7 @@ export const TEXAS_GUIDE: BirthGuideContent = {
         "Adult adoptee records: Texas publishes separate instructions for requesting an original birth certificate.",
         "International use: request the certified record for an apostille, then submit it to the Texas Secretary of State; DSHS does not process the apostille fee.",
         "Delayed birth registration: a record that was not filed near the time of birth may need a delayed-registration process.",
+        "No-fee copies: DSHS offers certified copies without a fee to foster and homeless youth, people affected by family or dating violence, and child welfare boards, with supporting documents.",
       ],
       links: [
         { label: "Read Texas birth-record correction requirements", href: TEXAS_CORRECTIONS_URL },
@@ -175,6 +199,18 @@ export const TEXAS_GUIDE: BirthGuideContent = {
       answer: `Use the [official Texas birth-records page](${TEXAS_BIRTH_URL}). It is the source of truth for current request options, forms, eligibility, identification, fees, and agency instructions.`,
     },
     {
+      question: "Can I order a Texas birth certificate online?",
+      answer: `Yes. DSHS directs online orders to Texas.gov. Texas residents can order their own or an immediate family member's certificate; non-residents can order their own, or their child's if listed as a parent. The identity check asks for a driver's license or state ID number, Social Security number, and relationship. See the [DSHS online ordering page](${TEXAS_ONLINE_URL}).`,
+    },
+    {
+      question: "How do I replace a lost Texas birth certificate?",
+      answer: `Order a new certified copy online through Texas.gov, by mail with a notarized application, in person in Austin, or from a local vital record office. The DSHS pages do not list a separate replacement product, and every certified copy is equally valid.`,
+    },
+    {
+      question: "Where is the Texas Vital Statistics office?",
+      answer: `The DSHS Vital Statistics headquarters is in Austin and serves walk-in customers during its office hours. Many county and city offices across Texas also issue birth certificates; use the [local office directory](${TEXAS_LOCAL_URL}) to find one.`,
+    },
+    {
       question: "Should I order a long form or a short form?",
       answer: `A long form is a copy of the original certificate and includes correction history; Texas says it is required for a U.S. passport, a driver's license in most states, and dual citizenship. A short form is a certified abstract used for many school, sports, employment, and insurance requests. Confirm which form the receiving organization accepts. See [Texas record types](${TEXAS_RECORD_TYPES_URL}).`,
     },
@@ -188,7 +224,7 @@ export const TEXAS_GUIDE: BirthGuideContent = {
     },
     {
       question: "Can I order from a local office instead of the state?",
-      answer: `Yes. Texas DSHS offers online, mail, and Austin in-person service, and local vital record offices can also issue birth records. Use the [local office directory](${TEXAS_LOCAL_URL}) and contact the office for its current service options.`,
+      answer: `Yes. Local vital record offices issue records for births in their area, and some can issue birth records from anywhere in Texas. Each office sets its own hours, fees, and procedures. Use the [local office directory](${TEXAS_LOCAL_URL}) and contact the office first.`,
     },
     {
       question: "What if the birth happened outside Texas?",
@@ -226,8 +262,10 @@ export const TEXAS_GUIDE: BirthGuideContent = {
       href: TEXAS_APOSTILLE_URL,
     },
     { label: "Texas DSHS – Costs and fees", href: TEXAS_FEES_URL },
+    { label: "Texas DSHS – Order online", href: TEXAS_ONLINE_URL },
+    { label: "Texas DSHS – Order by mail or in person", href: TEXAS_MAIL_URL },
   ],
-  sourceChecked: "10/22/2026",
+  sourceChecked: "12/04/2026",
   ctaLabel: "Start Your Texas Request",
   ctaNote:
     "Most people finish the guided form in about 10 minutes. Agency fees and shipping are separate from the USVC service fee.",
