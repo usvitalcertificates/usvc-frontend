@@ -226,6 +226,10 @@ export const WASHINGTON_GUIDE: BirthGuideContent = {
           label: "Review the Washington Secretary of State apostille program",
           href: WA_SOS_URL,
         },
+        {
+          label: "Step-by-step: Washington birth certificate apostille",
+          href: "/guides/washington-birth-certificate-apostille",
+        },
       ],
     },
     {
