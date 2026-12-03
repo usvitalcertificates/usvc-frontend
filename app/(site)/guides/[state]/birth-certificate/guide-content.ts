@@ -1,4 +1,5 @@
 import { getAdditionalBirthGuideContent } from "../../expanded-birth-guide-content";
+import { birthCertificateFaqs } from "../../record-guide-content";
 import type { BirthGuideContent } from "./guide-types";
 import { withArticle } from "@/lib/grammar";
 import { CALIFORNIA_GUIDE } from "./content/california";
@@ -119,7 +120,13 @@ export function getBirthGuideContent(
   stateName: string,
   officialUrl: string,
 ): BirthGuideContent {
-  return (
-    GUIDES[state] ?? getAdditionalBirthGuideContent(state) ?? genericGuide(stateName, officialUrl)
-  );
+  const custom = GUIDES[state];
+  if (custom) {
+    // Hand-written guides name their issuing authority in quick facts.
+    const authority = custom.quickFacts.find((fact) => fact.label === "Issuing authority")?.value;
+    return authority
+      ? { ...custom, faqs: [...custom.faqs, ...birthCertificateFaqs(custom.stateName, authority)] }
+      : custom;
+  }
+  return getAdditionalBirthGuideContent(state) ?? genericGuide(stateName, officialUrl);
 }

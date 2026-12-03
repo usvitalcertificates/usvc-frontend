@@ -183,7 +183,11 @@ test("seven additional birth articles use the reviewed state facts", () => {
     if (!entry.records.birth) continue;
     const content = buildGuideContent(slug, entry.name, "birth", entry.records.birth);
     assert.equal(content.sections.length, 10);
-    assert.equal(content.faqs.length, 10);
+    assert.equal(content.faqs.length, 13);
+    assert.ok(content.faqs.some((faq) => faq.question.endsWith("birth certificate expire?")));
+    assert.ok(
+      content.faqs.some((faq) => faq.answer.includes(entry.records.birth.authority.slice(1))),
+    );
     assert.match(JSON.stringify(content), /parents|Parents/);
     assert.ok(content.intro.includes(entry.records.birth.route + " " + entry.records.birth.record));
     assert.doesNotMatch(JSON.stringify(content), /deceased person|Both parties|marriage date/);

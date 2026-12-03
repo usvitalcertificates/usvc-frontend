@@ -185,7 +185,7 @@ try {
     }),
   );
   const expectedTitles = new Map([
-    ["/", "Birth, Death, Marriage & Divorce Certificates | USVC"],
+    ["/", "US Vital Certificates | Order Vital Records Online"],
     ["/faq", "Vital Certificate FAQs: Fees, Requests & Tracking | USVC"],
     ["/find-your-state", "Vital Records by State: Find Your Certificate | USVC"],
     ["/state/florida", "Florida Vital Records: Order Certified Copies | USVC"],
