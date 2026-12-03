@@ -252,6 +252,10 @@ export const WASHINGTON_GUIDE: BirthGuideContent = {
         "A certified birth certificate is printed on security paper and can be used for legal purposes. It requires identity and relationship documentation. A noncertified informational copy carries a watermark stating that it cannot be used for legal purposes, and anyone may request one without identity or relationship proof.",
     },
     {
+      question: "What is a Washington Heirloom birth certificate?",
+      answer: `A Heirloom birth certificate is a certified Washington birth certificate with a commemorative design. It has the same qualified-applicant and identification requirements as a standard certified certificate and is requested by mail. If you only need a copy for legal purposes, a standard certified certificate is the usual choice. Review the [birth-record page](${WA_BIRTH_URL}) for current options.`,
+    },
+    {
       question: "Who can request a Washington birth certificate?",
       answer: `Qualified applicants include a spouse or domestic partner, parent, stepparent, child, stepchild, sibling, grandparent, great-grandparent, grandchild, great-grandchild, and legal guardian. A person may order their own certificate. Review [Washington's qualified-applicant list](${WA_BIRTH_URL}).`,
     },

@@ -19,14 +19,14 @@ const flowFont = Inter({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: "Birth, Death, Marriage & Divorce Certificates | USVC", template: "%s | USVC" },
+  title: { default: "US Vital Certificates | Order Vital Records Online", template: "%s | USVC" },
   description:
-    "Get help requesting birth, death, marriage and divorce certificates. USVC offers guided applications, document review and order tracking.",
+    "US Vital Certificates (USVC) helps you order certified birth, death, marriage and divorce certificates online, with application review and tracking.",
   ...socialMetadata({
     url: SITE_URL,
-    title: "Birth, Death, Marriage & Divorce Certificates | USVC",
+    title: "US Vital Certificates | Order Vital Records Online",
     description:
-      "Get help requesting birth, death, marriage and divorce certificates. USVC offers guided applications, document review and order tracking.",
+      "US Vital Certificates (USVC) helps you order certified birth, death, marriage and divorce certificates online, with application review and tracking.",
   }),
 };
 

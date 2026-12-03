@@ -249,6 +249,14 @@ export const VIRGINIA_GUIDE: BirthGuideContent = {
       answer: `Participating DMV locations and local health departments can issue records, but services and hours vary. The [walk-in location page](${VA_WALK_IN_URL}) lists the Richmond office, DMV locations, and local health departments. Confirm the location before you go.`,
     },
     {
+      question: "What do I need to get my birth certificate at a Virginia DMV?",
+      answer: `The same eligibility and identification rules apply at a DMV as at the Office of Vital Records. You must be the subject, mother, father, current spouse, adult child, adult sibling, or grandparent, or a legal representative, and you need one primary identification document or two secondary documents from [Virginia's ID list](${VA_ID_URL}). Not every DMV issues birth records, so check the [walk-in location page](${VA_WALK_IN_URL}) first. Amendments cannot be completed at a DMV.`,
+    },
+    {
+      question: "Can I get a Virginia birth certificate without a photo ID?",
+      answer: `If you cannot provide a primary document such as an unexpired photo ID or U.S. passport, Virginia accepts two secondary documents instead. The [state list](${VA_ID_URL}) includes military discharge papers, certified school records, an expired U.S. passport or passport card, and a state driver's license or photo ID expired no more than five years.`,
+    },
+    {
       question: "Do I need an appointment at the Richmond office?",
       answer:
         "No. The Office of Vital Records in Richmond accepts walk-ins without an appointment. If you are filing an amendment, the state recommends mailing it or dropping it off for processing rather than waiting in person.",
