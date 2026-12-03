@@ -1,5 +1,6 @@
 import type { BirthGuideContent } from "./[state]/birth-certificate/guide-types";
 import { RECORD_GUIDE_DATA } from "./record-guide-data";
+import { indefiniteArticle, titleStateName, withArticle } from "@/lib/grammar";
 
 export const RECORD_GUIDE_TYPES = [
   "death-certificate",
@@ -39,7 +40,7 @@ function guideMetaDescription(
   name: string,
   kind: "birth" | "death" | "marriage" | "divorce",
 ): string {
-  const article = /^[AEIOU]/.test(name) ? "an" : "a";
+  const article = indefiniteArticle(name);
   if (kind === "birth")
     return `How to get ${article} ${name} birth certificate: which office holds it, who may order, ID to prepare, certified copy types, and USVC help.`;
   if (kind === "death")
@@ -92,7 +93,7 @@ export function buildGuideContent(
           : "A divorce certificate or verification generally describes the event. A decree or final judgment is the court document containing the decision and, where applicable, its terms. If an organization asks for the judgment, do not substitute an index result or a brief certificate without first checking with that organization.";
   return {
     stateName: name,
-    metaTitle: `${name} ${title} Certificate: How to Get a Copy`,
+    metaTitle: `${titleStateName(name)} ${title} Certificate: How to Get a Copy`,
     metaDescription: guideMetaDescription(name, kind),
     subtitle: `Find the right ${name} record office, choose the document you need, and prepare a complete ${kind}-record request.`,
     intro: [
@@ -227,7 +228,7 @@ export function buildGuideContent(
     ],
     faqs: [
       {
-        question: `Where do I get a ${name} ${kind} record?`,
+        question: `Where do I get ${withArticle(name)} ${kind} record?`,
         answer: `${record.route} See the ${official} for current instructions.`,
       },
       {

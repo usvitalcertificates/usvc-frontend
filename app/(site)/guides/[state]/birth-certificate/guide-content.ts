@@ -1,5 +1,6 @@
 import { getAdditionalBirthGuideContent } from "../../expanded-birth-guide-content";
 import type { BirthGuideContent } from "./guide-types";
+import { withArticle } from "@/lib/grammar";
 import { CALIFORNIA_GUIDE } from "./content/california";
 import { FLORIDA_GUIDE } from "./content/florida";
 import { GEORGIA_GUIDE } from "./content/georgia";
@@ -34,11 +35,11 @@ const GUIDES: Record<string, BirthGuideContent> = {
 function genericGuide(stateName: string, officialUrl: string): BirthGuideContent {
   return {
     stateName,
-    metaTitle: `How to Get a ${stateName} Birth Certificate`,
-    metaDescription: `Official guidance plus USVC help for a ${stateName} birth certificate request. Eligibility, fees, steps.`,
-    subtitle: `A starting point for understanding a ${stateName} birth-certificate request and the official agency resource.`,
+    metaTitle: `How to Get ${withArticle(stateName)} Birth Certificate`,
+    metaDescription: `Official guidance plus USVC help for ${withArticle(stateName)} birth certificate request. Eligibility, fees, steps.`,
+    subtitle: `A starting point for understanding ${withArticle(stateName)} birth-certificate request and the official agency resource.`,
     intro: [
-      `A ${stateName} birth certificate is issued under the rules of the ${stateName} issuing agency, so the record you need is held where the birth happened, not necessarily where you live now.`,
+      `${withArticle(stateName, true)} birth certificate is issued under the rules of the ${stateName} issuing agency, so the record you need is held where the birth happened, not necessarily where you live now.`,
       "This guide explains how to check the current official requirements and how USVC can help you submit a complete request.",
     ],
     quickFacts: [
@@ -59,7 +60,7 @@ function genericGuide(stateName: string, officialUrl: string): BirthGuideContent
       },
       {
         id: "process",
-        heading: `How a ${stateName} request usually works`,
+        heading: `How ${withArticle(stateName)} request usually works`,
         paragraphs: [
           `Most requests follow the same broad pattern. Confirm on the agency page whether you are eligible to receive the record. Then gather the subject's full name at birth, date and place of birth, parents' names, your contact details, and a deliverable shipping address. Submit the request through the channel the agency currently supports and keep your confirmation so you can track it.`,
         ],

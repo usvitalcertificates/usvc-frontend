@@ -18,6 +18,7 @@ import {
   isStateUnsupported,
   STATE_UNAVAILABLE_MESSAGE,
 } from "@/lib/state-availability";
+import { titleStateName, withArticle } from "@/lib/grammar";
 import { STATES } from "@/lib/states";
 import { PageHeader } from "../../usvc-ui";
 
@@ -78,7 +79,7 @@ export async function generateMetadata({
     "title",
     unavailable
       ? `${name} Birth, Death, Marriage & Divorce Records`
-      : `${name} Vital Records: Order Certified Copies`,
+      : `${titleStateName(name)} Vital Records: Order Certified Copies`,
   );
   const description = assertSeoLength(
     "description",
@@ -112,11 +113,11 @@ export default async function StatePage({ params }: { params: Promise<{ state: s
   const certUses = CERTIFICATES.map((cert) => CERTIFICATE_DETAILS[cert.slug].uses);
   const faqs = [
     {
-      q: `How do I request a ${name} vital record with USVC?`,
+      q: `How do I request ${withArticle(name)} vital record with USVC?`,
       a: `Choose ${divorceUnavailable ? "an available certificate type" : "one of the four certificate types"} above, complete the guided ${name} application (most people finish in about 10 minutes), and submit payment. We review your information for missing details, file it with the issuing agency, and you track the request online.`,
     },
     {
-      q: `How much does a ${name} request cost through USVC?`,
+      q: `How much does ${withArticle(name)} request cost through USVC?`,
       a: "The order form shows the current USVC online processing fee before you pay. Agency fees are charged separately upon review and acceptance by the state agency and will appear separately.",
     },
     {
