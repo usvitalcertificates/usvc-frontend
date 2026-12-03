@@ -6,6 +6,7 @@ import { faqAnswerToPlainText } from "@/app/(site)/faq/faq-data";
 import { SeoJsonLd } from "@/app/(site)/seo-json-ld";
 import { PageHeader } from "@/app/(site)/usvc-ui";
 import { ORGANIZATION_ID, SITEMAP_GUIDES_LAST_MODIFIED, SITE_URL, socialMetadata } from "@/lib/seo";
+import { withArticle } from "@/lib/grammar";
 import type { BirthGuideContent } from "./[state]/birth-certificate/guide-types";
 import { TOPIC_GUIDES } from "./topic-guides";
 
@@ -142,7 +143,7 @@ export function GuidePage({
       </nav>
       <PageHeader
         eyebrow="Official-resource guide"
-        title={`How to Get a ${content.stateName} ${displayType} Certificate`}
+        title={`How to Get ${withArticle(content.stateName)} ${displayType} Certificate`}
         subtitle={content.subtitle}
       />
       <section className="page-section">
