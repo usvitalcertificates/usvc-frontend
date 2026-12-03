@@ -1376,6 +1376,244 @@ export const TOPIC_GUIDES: Record<string, TopicGuide> = {
       { label: "How to replace a birth certificate", href: "/guides/replace-birth-certificate" },
     ],
   },
+  "nyc-birth-certificate": {
+    slug: "nyc-birth-certificate",
+    metaTitle: "NYC Birth Certificate: How to Order a Copy Online",
+    metaDescription:
+      "How to get a New York City birth certificate for births in the five boroughs: who can order, ID rules, online, mail or appointment, and long form.",
+    h1: "How to Get a New York City Birth Certificate",
+    subtitle:
+      "Births in Manhattan, Brooklyn, Queens, the Bronx and Staten Island are recorded by the city, not New York State. Here is how to order a copy.",
+    breadcrumb: "NYC birth certificate",
+    intro: [
+      "If you were born in one of the five boroughs, your birth certificate comes from the New York City Department of Health and Mental Hygiene (the NYC Health Department), Office of Vital Records. The New York State Department of Health does not issue certificates for New York City births, and the city does not issue them for births in Nassau, Suffolk or any other New York county.",
+      "This guide explains who can order an NYC birth certificate, the identification the city accepts, the online, mail and in-person routes, the difference between the short form and the long form, and the extra steps for an apostille. The NYC Health Department’s own pages are the source of truth and can change.",
+    ],
+    quickFacts: [
+      {
+        label: "Issuing authority",
+        value: "NYC Department of Health and Mental Hygiene, Office of Vital Records",
+      },
+      {
+        label: "Covers",
+        value: "Births in Manhattan, Brooklyn, Queens, the Bronx and Staten Island",
+      },
+      { label: "Births before 1910", value: "NYC Municipal Archives" },
+      {
+        label: "Who can order",
+        value:
+          "The person named (18 or older), a parent named on it, or an authorized representative",
+      },
+      {
+        label: "How to order",
+        value: "Online through the city’s authorized vendor, by mail, or in person by appointment",
+      },
+      {
+        label: "Copy types",
+        value: "Short form for most domestic uses; long form for international uses",
+      },
+      {
+        label: "Corrections",
+        value: "Corrections and Amendments Unit, by mail or in person only",
+      },
+    ],
+    sections: [
+      {
+        id: "nyc-or-state",
+        heading: "New York City or New York State?",
+        paragraphs: [
+          "Start with the place of birth, not where you live now. Births in the five boroughs are recorded by the NYC Health Department. Births anywhere else in New York State are recorded by the New York State Department of Health and local registrars, which have a separate application and rules.",
+          "For a birth before 1910 in New York City, the record is held by the NYC Municipal Archives, which takes its own orders. The Health Department’s in-person service covers birth records from 1920 to the present.",
+        ],
+        links: [
+          {
+            label: "New York State birth certificates (outside NYC)",
+            href: "/guides/new-york/birth-certificate",
+          },
+          {
+            label: "NYC Municipal Archives: historical records",
+            href: "https://www1.nyc.gov/site/records/historical-records/order.page",
+          },
+        ],
+      },
+      {
+        id: "who-can-order",
+        heading: "Who can order an NYC birth certificate",
+        paragraphs: [
+          "The city issues a birth certificate to the person named on it, if 18 or older, or to a parent named on the certificate. An attorney can request a certificate for one of those people using the city’s attorney protocol and a notarized application, and nonprofit organizations serving minors or developmentally disabled adults can apply by mail with supporting documents.",
+          "A birth certificate for a person who has died is ordered by mail only. The city lists the relatives who may apply, including a spouse or domestic partner, child, sibling, grandchild, niece or nephew, and a parent when the person died at 18 or younger.",
+        ],
+      },
+      {
+        id: "identification",
+        heading: "Identification the city accepts",
+        paragraphs: [
+          "For mail and in-person orders, the city asks for one unexpired photo ID that shows your signature, such as a driver’s license, passport, IDNYC card or military ID.",
+          "If you do not have a photo ID, you can instead provide two proofs of your address dated within the last 60 days, such as a utility or telephone bill or mail from a government agency. Check the city’s ordering page for the complete list before you apply.",
+        ],
+      },
+      {
+        id: "how-to-order",
+        heading: "How to order: online, by mail or in person",
+        bullets: [
+          "Online: the NYC Health Department says VitalChek is the only vendor it authorizes to take online birth certificate orders. Start from the city’s ordering page to reach it.",
+          "By mail: send the city’s Premium Birth Certificate Application with a copy of your ID to the address printed on the form. The city processes its older non-premium application manually, which takes longer.",
+          "In person: an appointment is required and is booked through the Health Department’s online scheduling system. In-person service covers records from 1920 to the present.",
+          "Email: the city does not accept birth certificate orders by email.",
+        ],
+        note: "Fees and processing times are set by the city and change. Check the NYC Health Department’s ordering page on the day you apply.",
+        links: [
+          {
+            label: "NYC Health: ordering birth and death records",
+            href: "https://www.nyc.gov/site/doh/services/birth-death-records-ordering.page",
+          },
+        ],
+      },
+      {
+        id: "short-or-long-form",
+        heading: "Short form or long form?",
+        paragraphs: [
+          "The short form is the certificate most people order. It shows the name, date and place of birth, sex and parents’ names, and the city says it serves most domestic purposes.",
+          "The long form contains additional information. The city says it is generally used for international purposes such as dual citizenship, international adoption or marriage abroad, for showing the time of birth, and for an apostille. If an agency asks for a specific version, confirm which one before you order.",
+        ],
+        links: [
+          {
+            label: "What a passport application needs from a birth certificate",
+            href: "/guides/birth-certificate-for-passport",
+          },
+        ],
+      },
+      {
+        id: "apostille",
+        heading: "Using an NYC birth certificate abroad (apostille)",
+        paragraphs: [
+          "An apostille for an NYC birth certificate takes three steps. First, order a long-form certificate with a Letter of Exemplification from the Health Department, choosing apostille or authentication as the reason when you order online. Second, have the certificate authenticated by the County Clerk at 60 Centre Street in Manhattan. Third, request the apostille or certificate of authentication from the New York State Department of State.",
+        ],
+        links: [
+          {
+            label: "New York Department of State: apostilles and authentications",
+            href: "https://dos.ny.gov/apostille-or-certificate-authentication",
+          },
+          {
+            label: "How apostilles work for birth certificates",
+            href: "/guides/apostille-birth-certificate",
+          },
+        ],
+      },
+      {
+        id: "corrections",
+        heading: "Correcting an NYC birth certificate",
+        paragraphs: [
+          "Corrections are handled by the Health Department’s Corrections and Amendments Unit using the Birth Certificate Correction Application. Requests are accepted by mail or in person, not online. The person named, if 18 or older, or a parent or legal guardian of a minor can apply.",
+          "A legal name change requires a certified court order that includes the full name at birth, the date and place of birth and the certificate number. When you request the amended certificate, you can also ask for a Letter of Exemplification if you will need an apostille.",
+        ],
+        links: [
+          {
+            label: "NYC Health: birth certificate corrections",
+            href: "https://www.nyc.gov/site/doh/services/birth-death-records-corrections-birth.page",
+          },
+          {
+            label: "How to correct or amend a birth certificate",
+            href: "/guides/birth-certificate-correction",
+          },
+        ],
+      },
+      {
+        id: "usvc-help",
+        heading: "How USVC can help",
+        paragraphs: [
+          "USVC is an independent application assistance service, not a government agency, and you can always order directly from the NYC Health Department. If you use USVC, we review your information for missing details before filing and give you a way to track the request. Our service fee is shown on the order form before you pay; agency and shipping charges are separate.",
+        ],
+        links: [{ label: "Start a New York request", href: "/state/new-york" }],
+      },
+    ],
+    faqs: [
+      {
+        question: "Where do I get a New York City birth certificate?",
+        answer:
+          "From the NYC Department of Health and Mental Hygiene, Office of Vital Records, for births in Manhattan, Brooklyn, Queens, the Bronx and Staten Island. Births before 1910 are held by the NYC Municipal Archives.",
+      },
+      {
+        question: "Can I get an NYC birth certificate from New York State?",
+        answer:
+          "No. The New York State Department of Health does not issue certificates for births in the five boroughs. It handles births elsewhere in New York State.",
+      },
+      {
+        question: "Can I order an NYC birth certificate online?",
+        answer:
+          "Yes. The NYC Health Department says VitalChek is the only vendor it authorizes for online birth certificate orders. Start from the city’s ordering page to reach it. Orders are not accepted by email.",
+      },
+      {
+        question: "Who can request an NYC birth certificate?",
+        answer:
+          "The person named on the certificate if 18 or older, or a parent named on it. Attorneys and certain nonprofit organizations can apply on someone’s behalf under the city’s rules, and listed relatives can order a deceased person’s certificate by mail.",
+      },
+      {
+        question: "What ID do I need for an NYC birth certificate?",
+        answer:
+          "One unexpired photo ID with your signature, such as a driver’s license, passport, IDNYC card or military ID. Without a photo ID, the city accepts two proofs of address dated within the last 60 days, such as utility bills or government mail.",
+      },
+      {
+        question: "Do I need an appointment to get an NYC birth certificate in person?",
+        answer:
+          "Yes. In-person service requires an appointment booked through the Health Department’s scheduling system, and it covers records from 1920 to the present.",
+      },
+      {
+        question: "What is the difference between the NYC short form and long form?",
+        answer:
+          "The short form shows the name, date and place of birth, sex and parents’ names and serves most domestic purposes. The long form has additional information and is generally used for international purposes, the time of birth and apostilles.",
+      },
+      {
+        question: "How do I get an apostille for an NYC birth certificate?",
+        answer:
+          "Order a long-form certificate with a Letter of Exemplification, have it authenticated by the County Clerk at 60 Centre Street, then request the apostille from the New York State Department of State.",
+      },
+      {
+        question: "How do I correct an NYC birth certificate?",
+        answer:
+          "Send the Birth Certificate Correction Application to the Health Department’s Corrections and Amendments Unit by mail or in person, with the supporting documents it requires. A name change needs a certified court order.",
+      },
+      {
+        question: "Can USVC order my NYC birth certificate?",
+        answer:
+          "USVC is an independent assistance service. We can help prepare and review your request and give you tracking; the NYC Health Department decides eligibility and issues the certificate. You can also order directly from the city.",
+      },
+    ],
+    sources: [
+      {
+        label: "NYC Health: birth and death records",
+        href: "https://www.nyc.gov/site/doh/services/birth-death-records.page",
+      },
+      {
+        label: "NYC Health: birth certificates",
+        href: "https://www.nyc.gov/site/doh/services/birth-death-records-birth.page",
+      },
+      {
+        label: "NYC Health: ordering birth and death records",
+        href: "https://www.nyc.gov/site/doh/services/birth-death-records-ordering.page",
+      },
+      {
+        label: "NYC Health: birth certificate corrections",
+        href: "https://www.nyc.gov/site/doh/services/birth-death-records-corrections-birth.page",
+      },
+      {
+        label: "NYC Municipal Archives: historical records",
+        href: "https://www1.nyc.gov/site/records/historical-records/order.page",
+      },
+    ],
+    sourceChecked: "12/04/2026",
+    related: [
+      { label: "New York State birth certificates", href: "/guides/new-york/birth-certificate" },
+      {
+        label: "How to replace a lost birth certificate",
+        href: "/guides/replace-birth-certificate",
+      },
+      {
+        label: "How to correct or amend a birth certificate",
+        href: "/guides/birth-certificate-correction",
+      },
+    ],
+  },
 };
 
 export const TOPIC_GUIDE_SLUGS = Object.keys(TOPIC_GUIDES);
