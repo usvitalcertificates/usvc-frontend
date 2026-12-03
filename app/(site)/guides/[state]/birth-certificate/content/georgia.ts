@@ -167,7 +167,13 @@ export const GEORGIA_GUIDE: BirthGuideContent = {
         "Use the adoption process when the record is changing because of an adoption.",
         "Include the supporting records the form requires; a request without the required evidence will not be processed.",
       ],
-      links: [{ label: "Review Georgia correction and amendment forms", href: GA_BIRTH_URL }],
+      links: [
+        { label: "Review Georgia correction and amendment forms", href: GA_BIRTH_URL },
+        {
+          label: "How to file a Georgia delayed certificate of birth",
+          href: "/guides/georgia-delayed-birth-certificate",
+        },
+      ],
     },
     {
       id: "adoption",

@@ -12,7 +12,7 @@ const OH_CORRECTIONS_URL =
   "https://odh.ohio.gov/know-our-programs/vital-statistics/Changing-Correcting-Birth-Record";
 const OH_ADOPTION_URL =
   "https://odh.ohio.gov/know-our-programs/vital-statistics/Adoption-File-Information";
-const OH_APOSTILLE_URL = "https://www.ohiosos.gov/records/apostilles-certifications/";
+const OH_APOSTILLE_URL = "https://www.ohiosos.gov/records/authentications-and-apostilles";
 const OH_LAW_URL = "https://codes.ohio.gov/ohio-revised-code/section-3705.23";
 
 export const OHIO_GUIDE: BirthGuideContent = {
@@ -202,6 +202,10 @@ export const OHIO_GUIDE: BirthGuideContent = {
       ],
       links: [
         { label: "Review Ohio apostille and authentication instructions", href: OH_APOSTILLE_URL },
+        {
+          label: "Step-by-step: Ohio birth certificate apostille",
+          href: "/guides/ohio-birth-certificate-apostille",
+        },
       ],
     },
     {
