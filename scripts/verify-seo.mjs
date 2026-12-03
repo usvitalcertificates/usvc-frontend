@@ -231,8 +231,15 @@ try {
         /<a\b[^>]*href="\/guides\/[^"/]+\/(?:birth|death|marriage|divorce)-certificate"[^>]*>[\s\S]*?<\/a>/g,
       ),
     ];
-    assert.equal(guideLinks.length, guideStates.includes(state) ? 4 : 0, url);
+    // 4 links in the guide callout + 4 in the "Where … records are kept" section.
+    assert.equal(guideLinks.length, guideStates.includes(state) ? 8 : 0, url);
     if (guideLinks.length) {
+      const offices = main.match(/id="state-offices-heading"[\s\S]*$/)?.[0] ?? "";
+      assert.equal(
+        (offices.match(/<strong>Issued by:<\/strong>/g) || []).length,
+        4,
+        `${url}: record office section needs all four record types`,
+      );
       assert(guideLinks[0][0].includes(`href="/guides/${state}/birth-certificate"`), url);
       const gridIndex = main.indexOf('class="certificate-type-grid"');
       assert(gridIndex > -1, `${url}: missing certificate grid`);
