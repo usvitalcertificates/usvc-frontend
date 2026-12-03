@@ -7,14 +7,14 @@ const NEW_YORK_CORRECTIONS_URL =
 const NEW_YORK_PREADOPTION_URL = "https://www.health.ny.gov/vital_records/preadoption.htm";
 const NEW_YORK_APOSTILLE_URL = "https://www.health.ny.gov/vital_records/apostille.htm";
 const NEW_YORK_DOS_APOSTILLE_URL = "https://www.dos.ny.gov/licensing/apostille.html";
-const NYC_BIRTH_URL = "https://www.nyc.gov/site/doh/services/birth-certificates.page";
+const NYC_BIRTH_URL = "https://www.nyc.gov/site/doh/services/birth-death-records-birth.page";
 const NEW_YORK_VITAL_RECORDS_URL = "https://www.health.ny.gov/vital_records/";
 
 export const NEW_YORK_GUIDE: BirthGuideContent = {
   stateName: "New York",
-  metaTitle: "New York & NYC Birth Certificate: How to Get a Copy",
+  metaTitle: "New York State Birth Certificate: How to Get a Copy",
   metaDescription:
-    "How to get a New York State or NYC birth certificate: which office holds the record, who may order, ID needed, filing options, and USVC help.",
+    "How to get a New York State birth certificate for births outside NYC: who may order, ID needed, state or local registrar options, and USVC help.",
   subtitle:
     "Find out whether the state or New York City holds the record, confirm who may order it, and prepare the identification the agency requires.",
   intro: [
@@ -71,6 +71,7 @@ export const NEW_YORK_GUIDE: BirthGuideContent = {
       ],
       links: [
         { label: "Review New York City birth certificates", href: NYC_BIRTH_URL },
+        { label: "Read our NYC birth certificate guide", href: "/guides/nyc-birth-certificate" },
         { label: "Check New York State vital-records options", href: NEW_YORK_BIRTH_URL },
       ],
     },
@@ -167,7 +168,7 @@ export const NEW_YORK_GUIDE: BirthGuideContent = {
     },
     {
       question: "Does New York State have New York City birth records?",
-      answer: `No. The state Department of Health says it does not have birth records for New York City, which means Manhattan, Brooklyn, Queens, the Bronx, and Staten Island. Use the [New York City birth-certificate process](${NYC_BIRTH_URL}) for those boroughs.`,
+      answer: `No. The state Department of Health says it does not have birth records for New York City, which means Manhattan, Brooklyn, Queens, the Bronx, and Staten Island. Use the [New York City birth-certificate process](${NYC_BIRTH_URL}) for those boroughs. See our [NYC birth certificate guide](/guides/nyc-birth-certificate) for the city process.`,
     },
     {
       question: "Who can request a New York State birth certificate?",

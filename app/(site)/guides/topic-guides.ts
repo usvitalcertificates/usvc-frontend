@@ -255,10 +255,10 @@ export const TOPIC_GUIDES: Record<string, TopicGuide> = {
   },
   "replace-marriage-certificate": {
     slug: "replace-marriage-certificate",
-    metaTitle: "How to Replace a Lost Marriage Certificate",
+    metaTitle: "Get a Certified Copy of Your Marriage Certificate",
     metaDescription:
-      "Lost your marriage certificate? How to get a certified duplicate copy from the county or state office that holds your marriage record.",
-    h1: "How to Replace a Lost Marriage Certificate",
+      "How to get a certified copy of your marriage certificate, or a duplicate if you lost it, from the county or state office that holds the record.",
+    h1: "How to Get a Certified Copy of Your Marriage Certificate",
     subtitle:
       "Get a certified copy of your recorded marriage from the office that holds it. You do not need a new license.",
     breadcrumb: "Replace a marriage certificate",
@@ -324,6 +324,11 @@ export const TOPIC_GUIDES: Record<string, TopicGuide> = {
       },
     ],
     faqs: [
+      {
+        question: "Where do I get a certified copy of my marriage certificate?",
+        answer:
+          "From the office that holds the recorded marriage. That is usually the county office where the marriage license was issued, and in many states the state vital records office also issues copies for certain years. Your state’s marriage certificate guide names the office.",
+      },
       {
         question: "Do I need a new marriage license if I lost my certificate?",
         answer:
@@ -1374,6 +1379,780 @@ export const TOPIC_GUIDES: Record<string, TopicGuide> = {
         href: "/guides/abstract-birth-certificate",
       },
       { label: "How to replace a birth certificate", href: "/guides/replace-birth-certificate" },
+    ],
+  },
+  "nyc-birth-certificate": {
+    slug: "nyc-birth-certificate",
+    metaTitle: "NYC Birth Certificate: How to Order a Copy Online",
+    metaDescription:
+      "How to get a New York City birth certificate for births in the five boroughs: who can order, ID rules, online, mail or appointment, and long form.",
+    h1: "How to Get a New York City Birth Certificate",
+    subtitle:
+      "Births in Manhattan, Brooklyn, Queens, the Bronx and Staten Island are recorded by the city, not New York State. Here is how to order a copy.",
+    breadcrumb: "NYC birth certificate",
+    intro: [
+      "If you were born in one of the five boroughs, your birth certificate comes from the New York City Department of Health and Mental Hygiene (the NYC Health Department), Office of Vital Records. The New York State Department of Health does not issue certificates for New York City births, and the city does not issue them for births in Nassau, Suffolk or any other New York county.",
+      "This guide explains who can order an NYC birth certificate, the identification the city accepts, the online, mail and in-person routes, the difference between the short form and the long form, and the extra steps for an apostille. The NYC Health Department’s own pages are the source of truth and can change.",
+    ],
+    quickFacts: [
+      {
+        label: "Issuing authority",
+        value: "NYC Department of Health and Mental Hygiene, Office of Vital Records",
+      },
+      {
+        label: "Covers",
+        value: "Births in Manhattan, Brooklyn, Queens, the Bronx and Staten Island",
+      },
+      { label: "Births before 1910", value: "NYC Municipal Archives" },
+      {
+        label: "Who can order",
+        value:
+          "The person named (18 or older), a parent named on it, or an authorized representative",
+      },
+      {
+        label: "How to order",
+        value: "Online through the city’s authorized vendor, by mail, or in person by appointment",
+      },
+      {
+        label: "Copy types",
+        value: "Short form for most domestic uses; long form for international uses",
+      },
+      {
+        label: "Corrections",
+        value: "Corrections and Amendments Unit, by mail or in person only",
+      },
+    ],
+    sections: [
+      {
+        id: "nyc-or-state",
+        heading: "New York City or New York State?",
+        paragraphs: [
+          "Start with the place of birth, not where you live now. Births in the five boroughs are recorded by the NYC Health Department. Births anywhere else in New York State are recorded by the New York State Department of Health and local registrars, which have a separate application and rules.",
+          "For a birth before 1910 in New York City, the record is held by the NYC Municipal Archives, which takes its own orders. The Health Department’s in-person service covers birth records from 1920 to the present.",
+        ],
+        links: [
+          {
+            label: "New York State birth certificates (outside NYC)",
+            href: "/guides/new-york/birth-certificate",
+          },
+          {
+            label: "NYC Municipal Archives: historical records",
+            href: "https://www1.nyc.gov/site/records/historical-records/order.page",
+          },
+        ],
+      },
+      {
+        id: "who-can-order",
+        heading: "Who can order an NYC birth certificate",
+        paragraphs: [
+          "The city issues a birth certificate to the person named on it, if 18 or older, or to a parent named on the certificate. An attorney can request a certificate for one of those people using the city’s attorney protocol and a notarized application, and nonprofit organizations serving minors or developmentally disabled adults can apply by mail with supporting documents.",
+          "A birth certificate for a person who has died is ordered by mail only. The city lists the relatives who may apply, including a spouse or domestic partner, child, sibling, grandchild, niece or nephew, and a parent when the person died at 18 or younger.",
+        ],
+      },
+      {
+        id: "identification",
+        heading: "Identification the city accepts",
+        paragraphs: [
+          "For mail and in-person orders, the city asks for one unexpired photo ID that shows your signature, such as a driver’s license, passport, IDNYC card or military ID.",
+          "If you do not have a photo ID, you can instead provide two proofs of your address dated within the last 60 days, such as a utility or telephone bill or mail from a government agency. Check the city’s ordering page for the complete list before you apply.",
+        ],
+      },
+      {
+        id: "how-to-order",
+        heading: "How to order: online, by mail or in person",
+        bullets: [
+          "Online: the NYC Health Department says VitalChek is the only vendor it authorizes to take online birth certificate orders. Start from the city’s ordering page to reach it.",
+          "By mail: send the city’s Premium Birth Certificate Application with a copy of your ID to the address printed on the form. The city processes its older non-premium application manually, which takes longer.",
+          "In person: an appointment is required and is booked through the Health Department’s online scheduling system. In-person service covers records from 1920 to the present.",
+          "Email: the city does not accept birth certificate orders by email.",
+        ],
+        note: "Fees and processing times are set by the city and change. Check the NYC Health Department’s ordering page on the day you apply.",
+        links: [
+          {
+            label: "NYC Health: ordering birth and death records",
+            href: "https://www.nyc.gov/site/doh/services/birth-death-records-ordering.page",
+          },
+        ],
+      },
+      {
+        id: "short-or-long-form",
+        heading: "Short form or long form?",
+        paragraphs: [
+          "The short form is the certificate most people order. It shows the name, date and place of birth, sex and parents’ names, and the city says it serves most domestic purposes.",
+          "The long form contains additional information. The city says it is generally used for international purposes such as dual citizenship, international adoption or marriage abroad, for showing the time of birth, and for an apostille. If an agency asks for a specific version, confirm which one before you order.",
+        ],
+        links: [
+          {
+            label: "What a passport application needs from a birth certificate",
+            href: "/guides/birth-certificate-for-passport",
+          },
+        ],
+      },
+      {
+        id: "apostille",
+        heading: "Using an NYC birth certificate abroad (apostille)",
+        paragraphs: [
+          "An apostille for an NYC birth certificate takes three steps. First, order a long-form certificate with a Letter of Exemplification from the Health Department, choosing apostille or authentication as the reason when you order online. Second, have the certificate authenticated by the County Clerk at 60 Centre Street in Manhattan. Third, request the apostille or certificate of authentication from the New York State Department of State.",
+        ],
+        links: [
+          {
+            label: "New York Department of State: apostilles and authentications",
+            href: "https://dos.ny.gov/apostille-or-certificate-authentication",
+          },
+          {
+            label: "How apostilles work for birth certificates",
+            href: "/guides/apostille-birth-certificate",
+          },
+        ],
+      },
+      {
+        id: "corrections",
+        heading: "Correcting an NYC birth certificate",
+        paragraphs: [
+          "Corrections are handled by the Health Department’s Corrections and Amendments Unit using the Birth Certificate Correction Application. Requests are accepted by mail or in person, not online. The person named, if 18 or older, or a parent or legal guardian of a minor can apply.",
+          "A legal name change requires a certified court order that includes the full name at birth, the date and place of birth and the certificate number. When you request the amended certificate, you can also ask for a Letter of Exemplification if you will need an apostille.",
+        ],
+        links: [
+          {
+            label: "NYC Health: birth certificate corrections",
+            href: "https://www.nyc.gov/site/doh/services/birth-death-records-corrections-birth.page",
+          },
+          {
+            label: "How to correct or amend a birth certificate",
+            href: "/guides/birth-certificate-correction",
+          },
+        ],
+      },
+      {
+        id: "usvc-help",
+        heading: "How USVC can help",
+        paragraphs: [
+          "USVC is an independent application assistance service, not a government agency, and you can always order directly from the NYC Health Department. If you use USVC, we review your information for missing details before filing and give you a way to track the request. Our service fee is shown on the order form before you pay; agency and shipping charges are separate.",
+        ],
+        links: [{ label: "Start a New York request", href: "/state/new-york" }],
+      },
+    ],
+    faqs: [
+      {
+        question: "Where do I get a New York City birth certificate?",
+        answer:
+          "From the NYC Department of Health and Mental Hygiene, Office of Vital Records, for births in Manhattan, Brooklyn, Queens, the Bronx and Staten Island. Births before 1910 are held by the NYC Municipal Archives.",
+      },
+      {
+        question: "Can I get an NYC birth certificate from New York State?",
+        answer:
+          "No. The New York State Department of Health does not issue certificates for births in the five boroughs. It handles births elsewhere in New York State.",
+      },
+      {
+        question: "Can I order an NYC birth certificate online?",
+        answer:
+          "Yes. The NYC Health Department says VitalChek is the only vendor it authorizes for online birth certificate orders. Start from the city’s ordering page to reach it. Orders are not accepted by email.",
+      },
+      {
+        question: "Who can request an NYC birth certificate?",
+        answer:
+          "The person named on the certificate if 18 or older, or a parent named on it. Attorneys and certain nonprofit organizations can apply on someone’s behalf under the city’s rules, and listed relatives can order a deceased person’s certificate by mail.",
+      },
+      {
+        question: "What ID do I need for an NYC birth certificate?",
+        answer:
+          "One unexpired photo ID with your signature, such as a driver’s license, passport, IDNYC card or military ID. Without a photo ID, the city accepts two proofs of address dated within the last 60 days, such as utility bills or government mail.",
+      },
+      {
+        question: "Do I need an appointment to get an NYC birth certificate in person?",
+        answer:
+          "Yes. In-person service requires an appointment booked through the Health Department’s scheduling system, and it covers records from 1920 to the present.",
+      },
+      {
+        question: "What is the difference between the NYC short form and long form?",
+        answer:
+          "The short form shows the name, date and place of birth, sex and parents’ names and serves most domestic purposes. The long form has additional information and is generally used for international purposes, the time of birth and apostilles.",
+      },
+      {
+        question: "How do I get an apostille for an NYC birth certificate?",
+        answer:
+          "Order a long-form certificate with a Letter of Exemplification, have it authenticated by the County Clerk at 60 Centre Street, then request the apostille from the New York State Department of State.",
+      },
+      {
+        question: "How do I correct an NYC birth certificate?",
+        answer:
+          "Send the Birth Certificate Correction Application to the Health Department’s Corrections and Amendments Unit by mail or in person, with the supporting documents it requires. A name change needs a certified court order.",
+      },
+      {
+        question: "Can USVC order my NYC birth certificate?",
+        answer:
+          "USVC is an independent assistance service. We can help prepare and review your request and give you tracking; the NYC Health Department decides eligibility and issues the certificate. You can also order directly from the city.",
+      },
+    ],
+    sources: [
+      {
+        label: "NYC Health: birth and death records",
+        href: "https://www.nyc.gov/site/doh/services/birth-death-records.page",
+      },
+      {
+        label: "NYC Health: birth certificates",
+        href: "https://www.nyc.gov/site/doh/services/birth-death-records-birth.page",
+      },
+      {
+        label: "NYC Health: ordering birth and death records",
+        href: "https://www.nyc.gov/site/doh/services/birth-death-records-ordering.page",
+      },
+      {
+        label: "NYC Health: birth certificate corrections",
+        href: "https://www.nyc.gov/site/doh/services/birth-death-records-corrections-birth.page",
+      },
+      {
+        label: "NYC Municipal Archives: historical records",
+        href: "https://www1.nyc.gov/site/records/historical-records/order.page",
+      },
+    ],
+    sourceChecked: "12/04/2026",
+    related: [
+      { label: "New York State birth certificates", href: "/guides/new-york/birth-certificate" },
+      {
+        label: "How to replace a lost birth certificate",
+        href: "/guides/replace-birth-certificate",
+      },
+      {
+        label: "How to correct or amend a birth certificate",
+        href: "/guides/birth-certificate-correction",
+      },
+    ],
+  },
+  "washington-birth-certificate-apostille": {
+    slug: "washington-birth-certificate-apostille",
+    metaTitle: "Washington State Birth Certificate Apostille",
+    metaDescription:
+      "How to apostille a Washington State birth certificate: which copy qualifies, ordering it with the record, or going to the Secretary of State.",
+    h1: "How to Get an Apostille for a Washington Birth Certificate",
+    subtitle:
+      "The Washington Secretary of State issues the apostille. You can have the Department of Health arrange it when you order, or send a certificate you already have.",
+    breadcrumb: "Washington birth certificate apostille",
+    intro: [
+      "An apostille lets a Washington birth certificate be accepted in another country. In Washington, it is issued by the Office of the Secretary of State, not by the Department of Health that issues the birth certificate and not by the U.S. Department of State.",
+      "This guide covers which copy of a Washington birth certificate can be apostilled, the two ways to request one, what happens for countries outside the Hague Apostille Convention, and how to contact the Secretary of State. The official Secretary of State and Department of Health pages are the source of truth and can change.",
+    ],
+    quickFacts: [
+      { label: "Issued by", value: "Washington Office of the Secretary of State" },
+      {
+        label: "Copy that qualifies",
+        value: "A certified copy only; informational copies are not eligible",
+      },
+      {
+        label: "Order with the certificate",
+        value: "Department of Health by mail, or by phone through VitalChek",
+      },
+      {
+        label: "Already have a certificate",
+        value: "Send it directly to the Secretary of State",
+      },
+      {
+        label: "In person",
+        value: "Secretary of State offices in Tumwater and Cheney",
+      },
+      { label: "Valid for", value: "Use outside the United States only" },
+    ],
+    sections: [
+      {
+        id: "what-it-is",
+        heading: "What a Washington apostille does",
+        paragraphs: [
+          "The Secretary of State attaches a certificate that confirms the signature of the official on your birth certificate. For countries that belong to the Hague Apostille Convention, that certificate is an apostille. For other countries, it is a certificate of authentication, and the destination country may require further steps with the U.S. Department of State or its embassy.",
+          "The Secretary of State decides which certificate you receive based on the destination country you list, so always name the country where the document will be used. An apostille is not used for documents that stay in the United States.",
+        ],
+      },
+      {
+        id: "which-copy",
+        heading: "Which birth certificate copy can be apostilled",
+        paragraphs: [
+          "Only a certified copy can receive an apostille. A noncertified informational copy is not eligible, and neither is a photocopy.",
+          "A Washington birth certificate must be apostilled by Washington, not by the state where you live now. The Secretary of State also accepts certified copies signed by county officials, so a certified copy from a local health office can qualify.",
+        ],
+        links: [
+          {
+            label: "Certified vs informational copies",
+            href: "/guides/certified-vs-informational-copy",
+          },
+        ],
+      },
+      {
+        id: "order-with-certificate",
+        heading: "Option 1: request the apostille when you order the certificate",
+        paragraphs: [
+          "If you do not have a certified copy yet, the Washington Department of Health can coordinate the apostille for you. After it processes the birth certificate order, it forwards the certificate and your apostille request to the Secretary of State, which issues the apostille and returns the document.",
+        ],
+        bullets: [
+          "By mail: use the Department of Health certificate order form and include the country where the document will be used and the number of apostilles you need.",
+          "By phone: order through VitalChek, the Department’s phone vendor, at 1-866-687-1464 and tell them you need an apostille.",
+        ],
+        links: [
+          {
+            label: "Washington DOH: apostilles for vital records",
+            href: "https://doh.wa.gov/licenses-permits-and-certificates/vital-records/apostilles",
+          },
+          {
+            label: "Washington birth certificate guide",
+            href: "/guides/washington/birth-certificate",
+          },
+        ],
+      },
+      {
+        id: "send-to-sos",
+        heading: "Option 2: send an existing certificate to the Secretary of State",
+        paragraphs: [
+          "If you already have a certified Washington birth certificate, go directly to the Secretary of State. Complete the Apostille Authentication Request form, then send it with the original certified certificate and payment made out to the Secretary of State. The Secretary of State also offers in-person service at its offices in Tumwater and Cheney.",
+        ],
+        note: "Fees, mailing addresses and processing times are set by the Secretary of State and can change. Check its apostille page on the day you apply.",
+        links: [
+          {
+            label: "Washington Secretary of State: apostille services",
+            href: "https://www.sos.wa.gov/corporations-charities/apostilles-services-information-resource-page",
+          },
+        ],
+      },
+      {
+        id: "contact",
+        heading: "Contacting the Washington apostille office",
+        paragraphs: [
+          "The Secretary of State’s apostille staff can be reached at 360-725-0377 (option 3) or by email at apostilles@sos.wa.gov. Questions about ordering the birth certificate itself go to the Department of Health.",
+        ],
+        links: [
+          {
+            label: "Washington Secretary of State: apostille FAQ",
+            href: "https://www.sos.wa.gov/corporations-charities/apostilles/apostille-frequently-asked-questions",
+          },
+        ],
+      },
+      {
+        id: "usvc-help",
+        heading: "How USVC can help",
+        paragraphs: [
+          "USVC is an independent application assistance service, not a government agency, and you can always order directly from the Washington Department of Health. If you need a certified Washington birth certificate, we review your information for missing details before filing and give you a way to track the request. Our service fee is shown on the order form before you pay; agency and shipping charges are separate.",
+        ],
+        links: [{ label: "Start a Washington request", href: "/state/washington" }],
+      },
+    ],
+    faqs: [
+      {
+        question: "Who issues an apostille for a Washington birth certificate?",
+        answer:
+          "The Washington Office of the Secretary of State. The Department of Health issues the birth certificate and can forward it to the Secretary of State for you, but it does not issue the apostille.",
+      },
+      {
+        question: "Can I get an apostille on a Washington informational copy?",
+        answer:
+          "No. Only a certified copy of a Washington birth certificate can be apostilled. Informational copies and photocopies are not eligible.",
+      },
+      {
+        question: "Can I order a Washington birth certificate with an apostille?",
+        answer:
+          "Yes. Order by mail from the Department of Health with the destination country and number of apostilles on the form, or by phone through VitalChek at 1-866-687-1464 and say you need an apostille.",
+      },
+      {
+        question: "I already have a certified copy. Where do I send it?",
+        answer:
+          "Send it directly to the Secretary of State with the Apostille Authentication Request form and payment, or visit its office in Tumwater or Cheney.",
+      },
+      {
+        question: "Can a county-issued Washington birth certificate be apostilled?",
+        answer:
+          "Yes. The Secretary of State accepts certified copies signed by county officials, as well as certified copies from the Department of Health.",
+      },
+      {
+        question: "What if the country is not part of the Hague Convention?",
+        answer:
+          "The Secretary of State issues a certificate of authentication instead of an apostille. The destination country may then require further steps with the U.S. Department of State or its embassy.",
+      },
+      {
+        question: "Can I use an apostilled birth certificate in another US state?",
+        answer:
+          "No. An apostille is for use outside the United States. Other states accept a certified copy without one.",
+      },
+      {
+        question:
+          "I live in another state. Can my state apostille my Washington birth certificate?",
+        answer:
+          "No. A Washington birth certificate must be apostilled by the Washington Secretary of State, wherever you live now.",
+      },
+    ],
+    sources: [
+      {
+        label: "Washington Secretary of State: apostille services",
+        href: "https://www.sos.wa.gov/corporations-charities/apostilles-services-information-resource-page",
+      },
+      {
+        label: "Washington Secretary of State: apostille FAQ",
+        href: "https://www.sos.wa.gov/corporations-charities/apostilles/apostille-frequently-asked-questions",
+      },
+      {
+        label: "Washington DOH: apostilles for vital records",
+        href: "https://doh.wa.gov/licenses-permits-and-certificates/vital-records/apostilles",
+      },
+    ],
+    sourceChecked: "12/04/2026",
+    related: [
+      { label: "Washington birth certificate guide", href: "/guides/washington/birth-certificate" },
+      {
+        label: "How apostilles work for birth certificates",
+        href: "/guides/apostille-birth-certificate",
+      },
+      {
+        label: "Ohio birth certificate apostille",
+        href: "/guides/ohio-birth-certificate-apostille",
+      },
+    ],
+  },
+  "ohio-birth-certificate-apostille": {
+    slug: "ohio-birth-certificate-apostille",
+    metaTitle: "Ohio Birth Certificate Apostille: How to Get One",
+    metaDescription:
+      "How to get an apostille for an Ohio birth certificate from the Ohio Secretary of State: which copy qualifies, the request form, and how to submit it.",
+    h1: "How to Get an Apostille for an Ohio Birth Certificate",
+    subtitle:
+      "The Ohio Secretary of State issues apostilles and authentications. Here is which birth certificate it accepts and how to send your request.",
+    breadcrumb: "Ohio birth certificate apostille",
+    intro: [
+      "An apostille lets an Ohio birth certificate be accepted in another country. In Ohio, apostilles and authentications are issued by the Ohio Secretary of State, not by the Ohio Department of Health that issues the birth certificate.",
+      "This guide covers which Ohio birth certificate the Secretary of State accepts, the request form, how to submit by mail or in person, and what happens for countries outside the Hague Apostille Convention. The Secretary of State’s own pages and form are the source of truth and can change.",
+    ],
+    quickFacts: [
+      { label: "Issued by", value: "Ohio Secretary of State, Client Service Center" },
+      {
+        label: "Copy that qualifies",
+        value: "A birth certificate certified by the Ohio Department of Health",
+      },
+      { label: "Form", value: "Authentication/Apostille Request Form (Form 8003)" },
+      { label: "How to submit", value: "By mail, or in person at the Secretary of State’s office" },
+      { label: "Payment", value: "Check, money order or credit card authorization form; no cash" },
+      { label: "Valid for", value: "Use outside the United States only" },
+    ],
+    sections: [
+      {
+        id: "what-it-is",
+        heading: "Apostille or authentication?",
+        paragraphs: [
+          "The Ohio Secretary of State issues an apostille when the document is going to a country that belongs to the Hague Apostille Convention, and an authentication when it is going to a country that does not. The Secretary of State decides which one you receive based on the destination country you list on the form.",
+          "A document authenticated for a non-Hague country may need further steps with the U.S. Department of State Office of Authentications. Neither an apostille nor an authentication is used for documents that stay in the United States.",
+        ],
+      },
+      {
+        id: "which-copy",
+        heading: "Which Ohio birth certificate the Secretary of State accepts",
+        paragraphs: [
+          "The Secretary of State’s request form lists birth and death certificates certified by the Ohio Department of Health among the documents it accepts. The document must carry the original or facsimile signature of a public official acting in an official capacity, and only documents issued by an Ohio official qualify.",
+          "Ohio’s online ordering portal issues an abstract birth certificate, while the mail-in route can provide a certified record. If you need an apostille, order the certified record the destination country expects before you apply. Do not detach or alter the certificate.",
+        ],
+        links: [
+          { label: "Ohio birth certificate guide", href: "/guides/ohio/birth-certificate" },
+          {
+            label: "What is an abstract birth certificate?",
+            href: "/guides/abstract-birth-certificate",
+          },
+        ],
+      },
+      {
+        id: "how-to-apply",
+        heading: "How to request the apostille",
+        bullets: [
+          "Complete the Authentication/Apostille Request Form, including the country where the document will be used and the number of documents.",
+          "Include the certified birth certificate.",
+          "Include payment by check, money order or a credit card authorization form. Do not send cash, and foreign checks are not accepted.",
+          "Include a self-addressed stamped envelope or a prepaid express delivery label for the return.",
+          "Mail everything to: Ohio Secretary of State, Client Service Center, 180 Civic Center Dr., Columbus, OH 43215-4138.",
+        ],
+        paragraphs: [
+          "The Secretary of State says documents can also be delivered in person to its office if you need faster service. The office does not translate documents.",
+        ],
+        note: "Fees and processing times are set by the Secretary of State and can change. Check its apostille page and the current form on the day you apply.",
+        links: [
+          {
+            label: "Ohio Secretary of State: authentications and apostilles",
+            href: "https://www.ohiosos.gov/records/authentications-and-apostilles",
+          },
+          {
+            label: "Authentication/Apostille Request Form (PDF)",
+            href: "https://www.ohiosos.gov/assets/r-authentication-apostille-request-form.pdf",
+          },
+        ],
+      },
+      {
+        id: "born-abroad",
+        heading: "Born abroad to US citizen parents?",
+        paragraphs: [
+          "A Consular Report of Birth Abroad is a federal document, not an Ohio record, so the Ohio Secretary of State cannot apostille it. The Secretary of State directs these requests to U.S. Department of State Passport Services.",
+        ],
+      },
+      {
+        id: "contact",
+        heading: "Contacting the Ohio Secretary of State",
+        paragraphs: [
+          "The Client Service Center can be reached at 614-728-9200 (central Ohio) or 877-767-3453 (toll free), or by email at Records@OhioSoS.gov.",
+        ],
+        links: [
+          {
+            label: "Ohio Secretary of State: apostille FAQ",
+            href: "https://www.ohiosos.gov/records/authentications-and-apostilles/frequently-asked-questions",
+          },
+        ],
+      },
+      {
+        id: "usvc-help",
+        heading: "How USVC can help",
+        paragraphs: [
+          "USVC is an independent application assistance service, not a government agency, and you can always order directly from the Ohio Department of Health. If you need a certified Ohio birth certificate, we review your information for missing details before filing and give you a way to track the request. Our service fee is shown on the order form before you pay; agency and shipping charges are separate.",
+        ],
+        links: [{ label: "Start an Ohio request", href: "/state/ohio" }],
+      },
+    ],
+    faqs: [
+      {
+        question: "Who issues an apostille for an Ohio birth certificate?",
+        answer:
+          "The Ohio Secretary of State. The Ohio Department of Health issues the birth certificate, but the apostille comes from the Secretary of State’s Client Service Center.",
+      },
+      {
+        question: "Which Ohio birth certificate can be apostilled?",
+        answer:
+          "The Secretary of State’s request form lists birth certificates certified by the Ohio Department of Health. The document must carry the signature of an Ohio public official, so photocopies are not accepted.",
+      },
+      {
+        question: "Where do I mail an Ohio apostille request?",
+        answer:
+          "To the Ohio Secretary of State, Client Service Center, 180 Civic Center Dr., Columbus, OH 43215-4138, with the request form, the certificate, payment and a return envelope or prepaid label.",
+      },
+      {
+        question: "Can I get an Ohio apostille in person?",
+        answer:
+          "Yes. The Secretary of State says documents can be delivered in person to its office in Columbus if you need faster service.",
+      },
+      {
+        question: "How can I pay for an Ohio apostille?",
+        answer:
+          "By check, money order or a credit card authorization form. The Secretary of State does not accept cash or foreign checks. Check the current form for the amount.",
+      },
+      {
+        question: "What if the country is not part of the Hague Convention?",
+        answer:
+          "The Ohio Secretary of State issues an authentication instead of an apostille. The destination country may also require a step with the U.S. Department of State Office of Authentications.",
+      },
+      {
+        question: "Can Ohio apostille a Consular Report of Birth Abroad?",
+        answer:
+          "No. It is a federal document. The Ohio Secretary of State directs these requests to U.S. Department of State Passport Services.",
+      },
+      {
+        question: "Does the Ohio Secretary of State translate documents?",
+        answer:
+          "No. The office does not provide translations. Check whether the destination country requires a certified translation.",
+      },
+    ],
+    sources: [
+      {
+        label: "Ohio Secretary of State: authentications and apostilles",
+        href: "https://www.ohiosos.gov/records/authentications-and-apostilles",
+      },
+      {
+        label: "Ohio Secretary of State: apostille FAQ",
+        href: "https://www.ohiosos.gov/records/authentications-and-apostilles/frequently-asked-questions",
+      },
+      {
+        label: "Ohio Secretary of State: Form 8003 request form (PDF)",
+        href: "https://www.ohiosos.gov/assets/r-authentication-apostille-request-form.pdf",
+      },
+    ],
+    sourceChecked: "12/04/2026",
+    related: [
+      { label: "Ohio birth certificate guide", href: "/guides/ohio/birth-certificate" },
+      {
+        label: "How apostilles work for birth certificates",
+        href: "/guides/apostille-birth-certificate",
+      },
+      {
+        label: "Washington birth certificate apostille",
+        href: "/guides/washington-birth-certificate-apostille",
+      },
+    ],
+  },
+  "georgia-delayed-birth-certificate": {
+    slug: "georgia-delayed-birth-certificate",
+    metaTitle: "Georgia Delayed Certificate of Birth: How to File",
+    metaDescription:
+      "How to file a Georgia delayed certificate of birth if a birth was never recorded: who can apply, the evidence Georgia requires, and what happens next.",
+    h1: "How to Get a Delayed Certificate of Birth in Georgia",
+    subtitle:
+      "If a Georgia birth was never registered, a delayed certificate of birth creates the record. Here is who can apply and the evidence the state requires.",
+    breadcrumb: "Georgia delayed birth certificate",
+    intro: [
+      "A delayed certificate of birth is for a person born in Georgia whose birth was never recorded. It is filed with the Georgia Department of Public Health, State Office of Vital Records, under the state’s vital records rules (Ga. Comp. R. & Regs. 511-1-3).",
+      "This guide explains who can apply, the sworn application, the documents Georgia requires and how old they must be, and what happens if the evidence is not enough. It is different from correcting or amending a birth certificate that already exists. The Department of Public Health’s forms and the state rules are the source of truth and can change.",
+    ],
+    quickFacts: [
+      {
+        label: "For",
+        value: "A person born in Georgia whose birth is not recorded",
+      },
+      {
+        label: "Filed with",
+        value: "Georgia Department of Public Health, State Office of Vital Records",
+      },
+      {
+        label: "Who can apply",
+        value: "The person named, a parent, a legal guardian, or their legal representative",
+      },
+      {
+        label: "Application",
+        value: "Signed and sworn before an officer who can administer oaths",
+      },
+      {
+        label: "Evidence",
+        value: "At least 2 documents, or 3 if filed 7 or more years after birth",
+      },
+      { label: "Not accepted", value: "Affidavits of personal knowledge and Bible records" },
+    ],
+    sections: [
+      {
+        id: "when-needed",
+        heading: "When you need a delayed certificate of birth",
+        paragraphs: [
+          "Start by confirming that Georgia has no birth record. The state registrar issues a delayed certificate only after certifying that no prior certificate is on file, and a delayed certificate is void if an original record is later found.",
+          "If a record exists but has wrong or missing information, you need a correction or amendment instead. Georgia handles those through separate forms and rules.",
+        ],
+        links: [
+          { label: "Georgia birth certificate guide", href: "/guides/georgia/birth-certificate" },
+          {
+            label: "How to correct or amend a birth certificate",
+            href: "/guides/birth-certificate-correction",
+          },
+        ],
+      },
+      {
+        id: "who-can-apply",
+        heading: "Who can apply and how the application is signed",
+        paragraphs: [
+          "The person whose birth is being registered, a parent, a legal guardian, or the legal representative of any of them may apply. The application must be signed and sworn before an officer authorized to administer oaths, such as a notary public. If the person named is 18 or older and competent, that person signs the application.",
+          "The application must establish at least the full name at birth, the date and place of birth, the mother’s full maiden name, and the father’s full name, subject to the state’s rules on parents’ marital status.",
+        ],
+      },
+      {
+        id: "evidence",
+        heading: "Documents Georgia requires",
+        paragraphs: [
+          "The application must be supported by independent documents, either originals or certified copies. Georgia’s rules give census, hospital, church and school records as examples. At least one document must establish parentage.",
+        ],
+        bullets: [
+          "Filed within 7 years of the birth: at least 2 documents.",
+          "Filed 7 or more years after the birth: at least 3 documents.",
+          "Under age 7: the documents must have been established within the first 3 years of life and at least 1 year before the application.",
+          "Age 7 or older: the documents must be at least 10 years old, or have been established within 3 years of the birth.",
+          "Not accepted: affidavits of personal knowledge and Bible records.",
+        ],
+        note: "Your original documents are returned after review. The rules above are the minimum; the State Office of Vital Records may ask for more.",
+      },
+      {
+        id: "out-of-institution",
+        heading: "Births outside a hospital",
+        paragraphs: [
+          "Georgia has a separate process for registering an out-of-institution birth, such as a home birth. Under the state rules, if an out-of-institution birth cannot be verified, it may be registered only by court order.",
+        ],
+        links: [
+          {
+            label: "Georgia DPH: birth record forms",
+            href: "https://dph.georgia.gov/ways-request-vital-record/birth",
+          },
+        ],
+      },
+      {
+        id: "after-you-apply",
+        heading: "What happens after you apply",
+        paragraphs: [
+          "If the evidence meets the rules and no prior record is found, the delayed certificate is registered. An application that is still incomplete one year after it was filed may be dismissed.",
+          "If the State Registrar finds the evidence is not enough, you receive written notice and an explanation of your right to a judicial appeal under Georgia law (O.C.G.A. 31-10-12).",
+        ],
+        note: "Fees and processing times are set by the Department of Public Health and can change. Check its birth record page for the current forms before you apply.",
+        links: [
+          {
+            label: "Georgia DPH: birth records and forms",
+            href: "https://dph.georgia.gov/ways-request-vital-record/birth",
+          },
+        ],
+      },
+      {
+        id: "usvc-help",
+        heading: "How USVC can help",
+        paragraphs: [
+          "USVC is an independent application assistance service, not a government agency. A delayed certificate of birth is filed directly with the Georgia Department of Public Health. Once a Georgia birth is on record, we can help you order certified copies, review your information before filing and give you a way to track the request. Our service fee is shown on the order form before you pay; agency and shipping charges are separate.",
+        ],
+        links: [{ label: "Start a Georgia request", href: "/state/georgia" }],
+      },
+    ],
+    faqs: [
+      {
+        question: "What is a delayed certificate of birth in Georgia?",
+        answer:
+          "A birth certificate created for a person born in Georgia whose birth was never recorded. It is filed with the Department of Public Health, State Office of Vital Records.",
+      },
+      {
+        question: "Who can apply for a Georgia delayed birth certificate?",
+        answer:
+          "The person whose birth is being registered, a parent, a legal guardian, or the legal representative of any of them. If the person named is 18 or older and competent, that person signs.",
+      },
+      {
+        question: "How many documents do I need?",
+        answer:
+          "At least 2 if you file within 7 years of the birth, and at least 3 if you file 7 or more years after it. At least one must establish parentage.",
+      },
+      {
+        question: "What documents does Georgia accept as evidence?",
+        answer:
+          "Independent originals or certified copies, such as census, hospital, church or school records, that meet the age rules. Affidavits of personal knowledge and Bible records are not accepted.",
+      },
+      {
+        question: "How old do the documents have to be?",
+        answer:
+          "For a person 7 or older, at least 10 years old or created within 3 years of birth. For a child under 7, created within the first 3 years of life and at least 1 year before the application.",
+      },
+      {
+        question: "Does the application need to be notarized?",
+        answer:
+          "It must be signed and sworn before an officer authorized to administer oaths, such as a notary public.",
+      },
+      {
+        question: "What if Georgia rejects my evidence?",
+        answer:
+          "You receive written notice and an explanation of your right to a judicial appeal under O.C.G.A. 31-10-12.",
+      },
+      {
+        question: "Is a delayed birth certificate the same as an amendment?",
+        answer:
+          "No. A delayed certificate creates a record that never existed. An amendment changes a record that is already on file, and Georgia uses separate forms for it.",
+      },
+      {
+        question: "Can USVC file a Georgia delayed birth certificate for me?",
+        answer:
+          "No. It is filed directly with the Georgia Department of Public Health. Once the birth is on record, USVC can help you order certified copies.",
+      },
+    ],
+    sources: [
+      {
+        label: "Georgia Rules: Vital Records, Chapter 511-1-3",
+        href: "https://rules.sos.ga.gov/gac/511-1-3",
+      },
+      {
+        label: "Georgia DPH: birth records",
+        href: "https://dph.georgia.gov/ways-request-vital-record/birth",
+      },
+    ],
+    sourceChecked: "12/04/2026",
+    related: [
+      { label: "Georgia birth certificate guide", href: "/guides/georgia/birth-certificate" },
+      {
+        label: "How to correct or amend a birth certificate",
+        href: "/guides/birth-certificate-correction",
+      },
+      {
+        label: "How to replace a lost birth certificate",
+        href: "/guides/replace-birth-certificate",
+      },
     ],
   },
 };

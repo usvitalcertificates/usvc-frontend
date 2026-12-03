@@ -108,7 +108,7 @@ export const LEGAL_DOCUMENTS: Record<string, LegalDocument> = {
     slug: "terms-of-service",
     title: "Terms of Service",
     description:
-      "The terms that apply when you use USVC to prepare, review, and submit a vital certificate request.",
+      "The terms that apply when you use USVC to prepare, review and submit a vital certificate request, including our fees, refunds and service limits.",
     lastUpdated: "10/01/2026",
     sections: [
       {

@@ -1,5 +1,6 @@
 import type { BirthGuideContent } from "./[state]/birth-certificate/guide-types";
 import { RECORD_GUIDE_DATA } from "./record-guide-data";
+import { indefiniteArticle, titleStateName, withArticle } from "@/lib/grammar";
 
 export const RECORD_GUIDE_TYPES = [
   "death-certificate",
@@ -39,14 +40,39 @@ function guideMetaDescription(
   name: string,
   kind: "birth" | "death" | "marriage" | "divorce",
 ): string {
-  const article = /^[AEIOU]/.test(name) ? "an" : "a";
+  const article = indefiniteArticle(name);
   if (kind === "birth")
     return `How to get ${article} ${name} birth certificate: which office holds it, who may order, ID to prepare, certified copy types, and USVC help.`;
   if (kind === "death")
-    return `How to get ${article} ${name} death certificate: who may order, which office holds it, what to prepare, certified copies, and USVC help.`;
+    return `How to get ${article} ${name} death certificate: where death records are kept, who may order, what to prepare, and USVC help.`;
   if (kind === "marriage")
-    return `How to get a certified copy of ${article} ${name} marriage certificate: county vs state records, what to prepare, and USVC help.`;
-  return `How to get ${article} ${name} divorce certificate or decree: which office holds it, who may order, what to prepare, and USVC help.`;
+    return `How to get a certified copy of ${article} ${name} marriage certificate: where marriage records are kept, what to prepare, and USVC help.`;
+  return `How to get ${article} ${name} divorce certificate or decree: where divorce records are kept, who may order, and what to prepare.`;
+}
+
+/** An authority name as it reads after "issued by": "the Virginia Department…". */
+export function midSentence(authority: string): string {
+  if (/^(The|Town) /.test(authority)) return authority[0].toLowerCase() + authority.slice(1);
+  return /^DC Health/.test(authority) ? authority : `the ${authority}`;
+}
+
+/**
+ * Searcher-phrased birth questions shared by every birth guide. Search Console
+ * showed state guides ranking 8-15 for "does a birth certificate expire" and
+ * "what is the issuing authority on a birth certificate" without answering them.
+ * Answers use only the reviewed issuing-authority name; no fees or timelines.
+ */
+export function birthCertificateFaqs(name: string, authority: string) {
+  return [
+    {
+      question: `Does ${withArticle(name)} birth certificate expire?`,
+      answer: `No. A certified ${name} birth certificate has no expiration date, and the registered birth record is permanent. Some organizations, such as certain foreign authorities, ask for a copy issued recently, so check the receiving organization’s requirement before relying on an older copy.`,
+    },
+    {
+      question: `What is the issuing authority on ${withArticle(name)} birth certificate?`,
+      answer: `The issuing authority is the government office that certified your copy, not the hospital where the birth occurred. ${name} birth certificates are issued by ${midSentence(authority)}. When a form asks for the issuing authority, enter the office name shown on your certified copy, usually near the seal or the registrar’s signature.`,
+    },
+  ];
 }
 
 export function buildGuideContent(
@@ -92,7 +118,7 @@ export function buildGuideContent(
           : "A divorce certificate or verification generally describes the event. A decree or final judgment is the court document containing the decision and, where applicable, its terms. If an organization asks for the judgment, do not substitute an index result or a brief certificate without first checking with that organization.";
   return {
     stateName: name,
-    metaTitle: `${name} ${title} Certificate: How to Get a Copy`,
+    metaTitle: `${titleStateName(name)} ${title} Certificate: How to Get a Copy`,
     metaDescription: guideMetaDescription(name, kind),
     subtitle: `Find the right ${name} record office, choose the document you need, and prepare a complete ${kind}-record request.`,
     intro: [
@@ -227,8 +253,20 @@ export function buildGuideContent(
     ],
     faqs: [
       {
-        question: `Where do I get a ${name} ${kind} record?`,
+        question: `Where do I get ${withArticle(name)} ${kind} record?`,
         answer: `${record.route} See the ${official} for current instructions.`,
+      },
+      ...(kind === "birth"
+        ? []
+        : [
+            {
+              question: `How do I search ${name} ${kind} records?`,
+              answer: `Record holder for ${name} ${kind} records: ${record.authority}. ${record.route} An online index or search result can help you find the record, but it is not a certified copy. Order the certified ${kind} certificate from the office that holds the record.`,
+            },
+          ]),
+      {
+        question: `Can I order ${withArticle(name)} ${kind} certificate online?`,
+        answer: `${record.route} Some offices accept online orders on their own website or through a provider linked from their official page, while others accept only mail or in-person requests. Start from the ${official} so you use a channel the office authorizes, and check whether an online order requires uploaded identification.`,
       },
       {
         question:
@@ -247,7 +285,7 @@ export function buildGuideContent(
       },
       { question: "Which years or local offices should I check?", answer: record.detail },
       {
-        question: "What information should I gather before applying?",
+        question: `What do I need to get ${withArticle(name)} ${kind} certificate?`,
         answer:
           kind === "birth"
             ? "Prepare the recorded name at birth, date and place of birth, parents’ names and evidence of your identity and eligibility. Check separate instructions for adoption or delayed registration."
@@ -255,6 +293,16 @@ export function buildGuideContent(
               ? "Prepare the deceased person’s recorded name, date and place of death, your relationship or request purpose, and the copy type needed. Add evidence only as the chosen office requires."
               : `Prepare both parties’ recorded names, the ${kind} date and the license or court county. For a court request, include the case number if known and specify the exact document you need.`,
       },
+      ...(kind === "birth" ? birthCertificateFaqs(name, record.authority) : []),
+      ...(kind === "death"
+        ? [
+            {
+              question: "How many certified copies of a death certificate should I order?",
+              answer:
+                "Count the institutions that will each keep an original certified copy, such as life insurers, banks, pension or benefit providers, and offices handling vehicle or property transfers. Ask each one whether it will return the copy after review. Ordering the copies you need in one request is usually simpler than reordering later.",
+            },
+          ]
+        : []),
       {
         question: "Can I order while living outside the state?",
         answer:

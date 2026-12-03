@@ -278,8 +278,8 @@ export function titleCase(value: string) {
 export const SITEMAP_STATIC_LAST_MODIFIED = "2026-10-27";
 export const SITEMAP_STATES_LAST_MODIFIED = "2026-11-29";
 export const SITEMAP_ORDERS_LAST_MODIFIED = "2026-10-21";
-export const SITEMAP_GUIDES_LAST_MODIFIED = "2026-11-29";
-export const SITEMAP_TOPICS_LAST_MODIFIED = "2026-11-29";
+export const SITEMAP_GUIDES_LAST_MODIFIED = "2026-12-04";
+export const SITEMAP_TOPICS_LAST_MODIFIED = "2026-12-04";
 
 /**
  * P1 SEO: cert-type content slots so the 200 order pages and 50 state

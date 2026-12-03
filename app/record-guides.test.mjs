@@ -6,10 +6,15 @@ import { stripTypeScriptTypes } from "node:module";
 import { RECORD_GUIDE_DATA } from "./(site)/guides/record-guide-data.ts";
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 // Exercise the actual content builder with its reviewed data in Node's strip-types runner.
-const builder = stripTypeScriptTypes(read("app/(site)/guides/record-guide-content.ts")).replace(
-  /import \{ RECORD_GUIDE_DATA \} from "\.\/record-guide-data";/,
-  `const RECORD_GUIDE_DATA = ${JSON.stringify(RECORD_GUIDE_DATA)};`,
-);
+const builder = stripTypeScriptTypes(read("app/(site)/guides/record-guide-content.ts"))
+  .replace(
+    /import \{ RECORD_GUIDE_DATA \} from "\.\/record-guide-data";/,
+    `const RECORD_GUIDE_DATA = ${JSON.stringify(RECORD_GUIDE_DATA)};`,
+  )
+  .replace(
+    /import \{[^}]*\} from "@\/lib\/grammar";/,
+    stripTypeScriptTypes(read("lib/grammar.ts")).replace(/^export /gm, ""),
+  );
 const { getRecordGuideContent, RECORD_GUIDE_TYPES, buildGuideContent } = await import(
   `data:text/javascript,${encodeURIComponent(builder)}`
 );
@@ -178,7 +183,11 @@ test("seven additional birth articles use the reviewed state facts", () => {
     if (!entry.records.birth) continue;
     const content = buildGuideContent(slug, entry.name, "birth", entry.records.birth);
     assert.equal(content.sections.length, 10);
-    assert.equal(content.faqs.length, 10);
+    assert.equal(content.faqs.length, 13);
+    assert.ok(content.faqs.some((faq) => faq.question.endsWith("birth certificate expire?")));
+    assert.ok(
+      content.faqs.some((faq) => faq.answer.includes(entry.records.birth.authority.slice(1))),
+    );
     assert.match(JSON.stringify(content), /parents|Parents/);
     assert.ok(content.intro.includes(entry.records.birth.route + " " + entry.records.birth.record));
     assert.doesNotMatch(JSON.stringify(content), /deceased person|Both parties|marriage date/);

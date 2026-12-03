@@ -60,14 +60,14 @@ const certificates = [
 ] as const;
 
 export const metadata = {
-  title: "Vital Certificate Types Explained",
+  title: "Birth, Death, Marriage & Divorce Certificate Types",
   description:
-    "Learn how USVC helps with birth, death, marriage, and divorce certificate requests. Guided, secure, tracked.",
+    "Compare birth, death, marriage and divorce certificates: what each record is used for, who can request one, and how USVC helps you order online.",
   alternates: { canonical: "https://usvitalcertificates.org/certificates" },
   ...socialMetadata({
-    title: "Vital Certificate Types Explained",
+    title: "Birth, Death, Marriage & Divorce Certificate Types",
     description:
-      "Birth, death, marriage, and divorce certificate help: guided requests, secure handling, and tracking with USVC.",
+      "Compare birth, death, marriage and divorce certificates: what each record is used for, who can request one, and how USVC helps you order online.",
     url: "https://usvitalcertificates.org/certificates",
     type: "website",
   }),

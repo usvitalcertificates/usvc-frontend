@@ -118,8 +118,8 @@ try {
   assert.match(sitemapResponse.headers.get("content-type"), /xml/);
   const xml = await sitemapResponse.text();
   const urls = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => decode(url));
-  assert.equal(urls.length, 272);
-  assert.equal(new Set(urls).size, 272);
+  assert.equal(urls.length, 276);
+  assert.equal(new Set(urls).size, 276);
   assert(urls.every((url) => new URL(url).origin === site));
   assert(urls.includes(`${site}/guides`));
   assert(
@@ -185,7 +185,7 @@ try {
     }),
   );
   const expectedTitles = new Map([
-    ["/", "Birth, Death, Marriage & Divorce Certificates | USVC"],
+    ["/", "US Vital Certificates | Order Vital Records Online"],
     ["/faq", "Vital Certificate FAQs: Fees, Requests & Tracking | USVC"],
     ["/find-your-state", "Vital Records by State: Find Your Certificate | USVC"],
     ["/state/florida", "Florida Vital Records: Order Certified Copies | USVC"],
@@ -231,8 +231,15 @@ try {
         /<a\b[^>]*href="\/guides\/[^"/]+\/(?:birth|death|marriage|divorce)-certificate"[^>]*>[\s\S]*?<\/a>/g,
       ),
     ];
-    assert.equal(guideLinks.length, guideStates.includes(state) ? 4 : 0, url);
+    // 4 links in the guide callout + 4 in the "Where … records are kept" section.
+    assert.equal(guideLinks.length, guideStates.includes(state) ? 8 : 0, url);
     if (guideLinks.length) {
+      const offices = main.match(/id="state-offices-heading"[\s\S]*$/)?.[0] ?? "";
+      assert.equal(
+        (offices.match(/<strong>Issued by:<\/strong>/g) || []).length,
+        4,
+        `${url}: record office section needs all four record types`,
+      );
       assert(guideLinks[0][0].includes(`href="/guides/${state}/birth-certificate"`), url);
       const gridIndex = main.indexOf('class="certificate-type-grid"');
       assert(gridIndex > -1, `${url}: missing certificate grid`);
@@ -356,7 +363,7 @@ try {
   assertNoEmDash(llms, "/llms.txt");
   assert(llms.startsWith("# US Vital Certificates (USVC)\n"));
   assert(llms.includes("not a government agency"));
-  assert.equal((llms.match(/\/guides\//g) || []).length, 211);
+  assert.equal((llms.match(/\/guides\//g) || []).length, 215);
   const links = [...llms.matchAll(/\]\((https:\/\/[^)]+)\)/g)].map((m) => m[1]);
   assert(links.length > 13);
   for (const link of links) {
