@@ -44,10 +44,10 @@ function guideMetaDescription(
   if (kind === "birth")
     return `How to get ${article} ${name} birth certificate: which office holds it, who may order, ID to prepare, certified copy types, and USVC help.`;
   if (kind === "death")
-    return `How to get ${article} ${name} death certificate: who may order, which office holds it, what to prepare, certified copies, and USVC help.`;
+    return `How to get ${article} ${name} death certificate: where death records are kept, who may order, what to prepare, and USVC help.`;
   if (kind === "marriage")
-    return `How to get a certified copy of ${article} ${name} marriage certificate: county vs state records, what to prepare, and USVC help.`;
-  return `How to get ${article} ${name} divorce certificate or decree: which office holds it, who may order, what to prepare, and USVC help.`;
+    return `How to get a certified copy of ${article} ${name} marriage certificate: where marriage records are kept, what to prepare, and USVC help.`;
+  return `How to get ${article} ${name} divorce certificate or decree: where divorce records are kept, who may order, and what to prepare.`;
 }
 
 /** An authority name as it reads after "issued by": "the Virginia Department…". */
@@ -256,6 +256,14 @@ export function buildGuideContent(
         question: `Where do I get ${withArticle(name)} ${kind} record?`,
         answer: `${record.route} See the ${official} for current instructions.`,
       },
+      ...(kind === "birth"
+        ? []
+        : [
+            {
+              question: `How do I search ${name} ${kind} records?`,
+              answer: `Record holder for ${name} ${kind} records: ${record.authority}. ${record.route} An online index or search result can help you find the record, but it is not a certified copy. Order the certified ${kind} certificate from the office that holds the record.`,
+            },
+          ]),
       {
         question: `Can I order ${withArticle(name)} ${kind} certificate online?`,
         answer: `${record.route} Some offices accept online orders on their own website or through a provider linked from their official page, while others accept only mail or in-person requests. Start from the ${official} so you use a channel the office authorizes, and check whether an online order requires uploaded identification.`,

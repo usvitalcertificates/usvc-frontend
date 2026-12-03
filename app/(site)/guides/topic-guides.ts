@@ -255,10 +255,10 @@ export const TOPIC_GUIDES: Record<string, TopicGuide> = {
   },
   "replace-marriage-certificate": {
     slug: "replace-marriage-certificate",
-    metaTitle: "How to Replace a Lost Marriage Certificate",
+    metaTitle: "Get a Certified Copy of Your Marriage Certificate",
     metaDescription:
-      "Lost your marriage certificate? How to get a certified duplicate copy from the county or state office that holds your marriage record.",
-    h1: "How to Replace a Lost Marriage Certificate",
+      "How to get a certified copy of your marriage certificate, or a duplicate if you lost it, from the county or state office that holds the record.",
+    h1: "How to Get a Certified Copy of Your Marriage Certificate",
     subtitle:
       "Get a certified copy of your recorded marriage from the office that holds it. You do not need a new license.",
     breadcrumb: "Replace a marriage certificate",
@@ -324,6 +324,11 @@ export const TOPIC_GUIDES: Record<string, TopicGuide> = {
       },
     ],
     faqs: [
+      {
+        question: "Where do I get a certified copy of my marriage certificate?",
+        answer:
+          "From the office that holds the recorded marriage. That is usually the county office where the marriage license was issued, and in many states the state vital records office also issues copies for certain years. Your state’s marriage certificate guide names the office.",
+      },
       {
         question: "Do I need a new marriage license if I lost my certificate?",
         answer:
