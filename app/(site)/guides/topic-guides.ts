@@ -232,6 +232,16 @@ export const TOPIC_GUIDES: Record<string, TopicGuide> = {
         answer:
           "Ask the receiving organization first. If you cannot confirm, a full certified copy is the version accepted most widely.",
       },
+      {
+        question: "What is a long form birth certificate?",
+        answer:
+          "A long form birth certificate is a full certified copy of the registered birth record. It usually shows more of the original record than an abstract, such as parent details. Some offices call it a full, standard or vault copy, so check the product description the issuing office uses.",
+      },
+      {
+        question: "Is a certificate of live birth the same as a birth certificate?",
+        answer:
+          "It depends on who issued it. A decorative certificate from the hospital is a souvenir, not a certified birth certificate. Some states, however, title their official certified birth record a certificate of live birth. If the document was issued by the state or local vital records office and carries its certification, it is a certified birth certificate.",
+      },
     ],
     sources: [
       CDC_W2W,
@@ -832,6 +842,11 @@ export const TOPIC_GUIDES: Record<string, TopicGuide> = {
         question: "Can I replace my birth certificate if I live in another state now?",
         answer:
           "Yes. You still order from the state where you were born, usually online or by mail.",
+      },
+      {
+        question: "What do I need to get a copy of my birth certificate?",
+        answer:
+          "Usually a completed application, a valid photo ID, and the details on the record: your full name at birth, date and city or county of birth, and your parents’ names. If you are ordering for someone else, you may also need proof of your relationship or legal authority. Each state sets its own list, so check your birth state’s guide.",
       },
       {
         question: "What if I don’t have a photo ID?",

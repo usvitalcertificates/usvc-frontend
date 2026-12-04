@@ -118,6 +118,7 @@ export const ILLINOIS_GUIDE: BirthGuideContent = {
       bullets: [
         "Use IDPH for state-level mail requests and records from 1916 forward.",
         "Use the county clerk where the birth occurred for a local option or an early record.",
+        "For a birth in Chicago or elsewhere in Cook County, the county clerk is the Cook County Clerk's office; check its vital records service for current options.",
         "If the birth occurred outside Illinois, request the certificate from that state or country.",
         "Foreign-born children re-adopted in Illinois may need a Record of Foreign Birth rather than a standard birth certificate.",
       ],
@@ -229,6 +230,10 @@ export const ILLINOIS_GUIDE: BirthGuideContent = {
     {
       question: "Can I request an Illinois birth certificate from a county clerk?",
       answer: `Yes. You may contact the county clerk where the birth occurred. IDPH handles state-level requests by regular mail, while county clerks may offer their own service options. Use the [state ordering page](${IL_BIRTH_URL}) and contact the county clerk for current local details.`,
+    },
+    {
+      question: "Where do I get a birth certificate for a birth in Chicago?",
+      answer: `Chicago is in Cook County, so you can contact the Cook County Clerk's office, which is the county clerk for births there. You can also request a certified copy from IDPH by mail using the [state ordering page](${IL_BIRTH_URL}). The same entitlement and photo-ID rules apply.`,
     },
     {
       question: "What if the birth happened before 1916?",
