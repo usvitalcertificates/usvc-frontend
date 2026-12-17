@@ -7,6 +7,7 @@ import { SeoJsonLd } from "@/app/(site)/seo-json-ld";
 import { PageHeader } from "@/app/(site)/usvc-ui";
 import { ORGANIZATION_ID, SITEMAP_GUIDES_LAST_MODIFIED, SITE_URL, socialMetadata } from "@/lib/seo";
 import { withArticle } from "@/lib/grammar";
+import { isStateUnsupported } from "@/lib/state-availability";
 import type { BirthGuideContent } from "./[state]/birth-certificate/guide-types";
 import { TOPIC_GUIDES } from "./topic-guides";
 
@@ -77,7 +78,12 @@ export function GuidePage({
   const recordType = certificate.replace("-certificate", "");
   const displayType = recordType.charAt(0).toUpperCase() + recordType.slice(1);
   const url = `${SITE_URL}/guides/${state}/${certificate}`;
-  const orderUrl = recordType === "birth" ? `/state/${state}/order/${certificate}` : "/contact";
+  // Guides stay published for states that stopped accepting orders; their
+  // call to action goes to support instead of a blocked application.
+  const orderUrl =
+    recordType === "birth" && !isStateUnsupported(state)
+      ? `/state/${state}/order/${certificate}`
+      : "/contact";
   const ld = {
     "@context": "https://schema.org",
     "@graph": [

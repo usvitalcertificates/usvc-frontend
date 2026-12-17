@@ -118,8 +118,8 @@ try {
   assert.match(sitemapResponse.headers.get("content-type"), /xml/);
   const xml = await sitemapResponse.text();
   const urls = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => decode(url));
-  assert.equal(urls.length, 276);
-  assert.equal(new Set(urls).size, 276);
+  assert.equal(urls.length, 275);
+  assert.equal(new Set(urls).size, 275);
   assert(urls.every((url) => new URL(url).origin === site));
   assert(urls.includes(`${site}/guides`));
   assert(
@@ -127,7 +127,7 @@ try {
       /\/(?:resume|staff|auth|track-order|api|llms\.txt)(?:\/|$)/.test(new URL(url).pathname),
     ),
   );
-  assert(!urls.some((url) => /\/state\/(?:vermont|wyoming)(?:\/|$)/.test(url)));
+  assert(!urls.some((url) => /\/state\/(?:puerto-rico|vermont|wyoming)(?:\/|$)/.test(url)));
   assert(
     !urls.some((url) => /\/state\/[^/]+\/(?:birth|death|marriage|divorce)-certificate$/.test(url)),
   );
@@ -435,7 +435,7 @@ try {
     await assertNotFound(path);
     await assertNotFound(path, { "User-Agent": "Mozilla/5.0" });
   }
-  for (const state of ["vermont", "wyoming"]) {
+  for (const state of ["puerto-rico", "vermont", "wyoming"]) {
     for (const suffix of ["", "/order/birth-certificate"]) {
       const path = `/state/${state}${suffix}`;
       const response = await request(path);
