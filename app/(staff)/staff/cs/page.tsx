@@ -4,14 +4,8 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { staffJson, staffRole } from "@/lib/staff-client";
 import { useInactivitySignout, useRequireStaffAuth } from "@/lib/staff-auth-hook";
-import {
-  EmptyState,
-  PageBand,
-  Pagination,
-  SkeletonRows,
-  StatCard,
-  TimedActionModal,
-} from "@/components/staff/ui";
+import { EmptyState, PageBand, Pagination, SkeletonRows, StatCard } from "@/components/staff/ui";
+import { TakeOwnershipButton, useOwnershipClaim } from "@/components/staff/useOwnershipClaim";
 import { CopyIconButton } from "@/components/staff/CopyButton";
 import { formatDateUS, formatTimeUS } from "@/lib/date-format";
 
@@ -25,6 +19,7 @@ interface CsOrder {
   copies: number;
   rush: boolean;
   assignedToMe: boolean;
+  assignedTo: string | null;
   assignedName: string | null;
   lastNote: string | null;
   substatus: string | null;
@@ -42,7 +37,6 @@ export default function CsCorrections() {
   const [page, setPage] = useState(1);
   const [pages, setPages] = useState(1);
   const [error, setError] = useState("");
-  const [claimed, setClaimed] = useState<{ number: string; id: string } | null>(null);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
   const [certificate, setCertificate] = useState("");
@@ -98,16 +92,12 @@ export default function CsCorrections() {
     }
   }, []);
 
-  const claim = async (id: string, publicNumber: string) => {
-    setError("");
-    try {
-      await staffJson(`/staff/orders/${id}/claim`, { method: "POST", body: "{}" });
-      setClaimed({ number: publicNumber, id });
-      await load();
-    } catch (e) {
-      setError(e instanceof Error ? e.message : "Could not take ownership");
-    }
-  };
+  const { claim, dialogs } = useOwnershipClaim({
+    orders,
+    openHref: (id) => `/staff/cs/edit/${id}`,
+    reload: load,
+    onError: setError,
+  });
 
   useEffect(() => {
     const role = staffRole();
@@ -140,17 +130,7 @@ export default function CsCorrections() {
         title="Corrections inbox"
         subtitle={`Orders sent to CS with a problem note. Showing ${orders.length} of ${total}.`}
       />
-      {claimed ? (
-        <TimedActionModal
-          key={claimed.id}
-          title="Ownership Taken"
-          orderNumber={claimed.number}
-          primaryLabel="Open Order"
-          primaryHref={`/staff/cs/edit/${claimed.id}`}
-          seconds={10}
-          onClose={() => setClaimed(null)}
-        />
-      ) : null}
+      {dialogs}
       {error ? (
         <p role="alert" className="staff-alert error">
           {error}
@@ -316,27 +296,12 @@ export default function CsCorrections() {
                     <td>{o.assignedName ?? <span className="staff-pill gray">Unassigned</span>}</td>
                     <td>{o.requestor}</td>
                     <td className="staff-correction-action">
-                      {!o.assignedName ? (
-                        <button
-                          type="button"
-                          className="staff-btn"
-                          onClick={() => void claim(o.id, o.publicNumber)}
-                        >
-                          Take Ownership
-                        </button>
-                      ) : o.assignedToMe || isAdmin ? (
-                        <Link className="staff-btn green" href={`/staff/cs/edit/${o.id}`}>
+                      {o.assignedName && (o.assignedToMe || isAdmin) ? (
+                        <Link className="staff-btn" href={`/staff/cs/edit/${o.id}`}>
                           Open Order
                         </Link>
                       ) : (
-                        <button
-                          type="button"
-                          className="staff-btn green"
-                          disabled
-                          title={`Claimed by ${o.assignedName} — only the owner can open it`}
-                        >
-                          Open Order
-                        </button>
+                        <TakeOwnershipButton order={o} onClaim={claim} />
                       )}
                     </td>
                   </tr>

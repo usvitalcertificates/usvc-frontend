@@ -3,11 +3,12 @@
 import Link from "next/link";
 import { Suspense, useCallback, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { FolderOpen, Inbox, Search as SearchIcon, X } from "lucide-react";
+import { FolderOpen, Search as SearchIcon, X } from "lucide-react";
 import { staffData, staffRole } from "@/lib/staff-client";
 import { useInactivitySignout, useRequireStaffAuth } from "@/lib/staff-auth-hook";
 import { EmptyState, PageBand, SkeletonRows, StatusPill } from "@/components/staff/ui";
 import { CopyIconButton } from "@/components/staff/CopyButton";
+import { TakeOwnershipButton, useOwnershipClaim } from "@/components/staff/useOwnershipClaim";
 
 interface Result {
   id: string;
@@ -18,6 +19,7 @@ interface Result {
   requestor: string;
   status: string;
   assignedName: string | null;
+  assignedTo: string | null;
   assignedToMe: boolean;
 }
 
@@ -44,6 +46,7 @@ function SearchView() {
   const [term, setTerm] = useState(initial);
   const [certificate, setCertificate] = useState("");
   const [activeQuery, setActiveQuery] = useState("");
+  const [activeCertificate, setActiveCertificate] = useState("");
   const [results, setResults] = useState<Result[] | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -71,6 +74,7 @@ function SearchView() {
       if (!response.ok) throw new Error(data.message || "Search failed");
       setResults(data.orders);
       setActiveQuery(query.trim());
+      setActiveCertificate(cert);
     } catch (e) {
       setError(e instanceof Error ? e.message : "Search failed");
     } finally {
@@ -81,6 +85,14 @@ function SearchView() {
   useEffect(() => {
     if (initial) void run(initial, "");
   }, [initial, run]);
+
+  // Re-run the search that produced the rows on screen, not the edited inputs.
+  const { claim, dialogs } = useOwnershipClaim({
+    orders: results ?? [],
+    openHref: (id) => `/staff/${id}`,
+    reload: () => run(activeQuery, activeCertificate),
+    onError: setError,
+  });
 
   const clear = () => {
     setTerm("");
@@ -95,8 +107,9 @@ function SearchView() {
       <PageBand
         eyebrow="Internal — Authorized staff only"
         title="Order Search"
-        subtitle="Look up any order by number, requestor name, or email. Unclaimed orders show masked rows until you claim them."
+        subtitle="Look up any order by number, requestor name, or email. Rows stay masked until you take ownership."
       />
+      {dialogs}
       {error ? (
         <p role="alert" className="staff-alert error">
           {error}
@@ -220,24 +233,12 @@ function SearchView() {
                         <td>{order.requestor}</td>
                         <td className="staff-search-action">
                           {order.assignedToMe || isAdmin ? (
-                            <Link className="staff-btn green" href={`/staff/${order.id}`}>
+                            <Link className="staff-btn" href={`/staff/${order.id}`}>
                               <FolderOpen aria-hidden style={{ width: 15, height: 15 }} /> Open
                               Order
                             </Link>
-                          ) : order.assignedName ? (
-                            <button
-                              type="button"
-                              className="staff-btn green"
-                              disabled
-                              title={`Claimed by ${order.assignedName} — only the owner can open it`}
-                            >
-                              <FolderOpen aria-hidden style={{ width: 15, height: 15 }} /> Open
-                              Order
-                            </button>
                           ) : (
-                            <Link className="staff-btn secondary" href="/staff">
-                              <Inbox aria-hidden style={{ width: 15, height: 15 }} /> Open queue
-                            </Link>
+                            <TakeOwnershipButton order={order} onClaim={claim} />
                           )}
                         </td>
                       </tr>

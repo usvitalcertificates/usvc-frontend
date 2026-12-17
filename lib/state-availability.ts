@@ -2,8 +2,8 @@
  *  (list, search, counts) with disabled controls; detail/order routes render
  *  an unavailable notice instead of order entry. */
 
-const UNSUPPORTED_STATE_SLUGS = new Set(["vermont", "wyoming"]);
-const UNSUPPORTED_STATE_CODES = new Set(["VT", "WY"]);
+const UNSUPPORTED_STATE_SLUGS = new Set(["puerto-rico", "vermont", "wyoming"]);
+const UNSUPPORTED_STATE_CODES = new Set(["PR", "VT", "WY"]);
 
 export const STATE_UNAVAILABLE_MESSAGE =
   "We don't currently accept orders for this state. Please check back later or contact support for help.";

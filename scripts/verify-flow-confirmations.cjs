@@ -744,6 +744,102 @@ async function until(predicate) {
     assert.equal(deniedWrites, 0);
     passed.push("Fulfillment submission prerequisites and CS role restriction preserved");
     await limited.close();
+
+    // Ownership takeover: a non-owner sees an enabled amber action, is told
+    // whom they overwrite, and the request names that owner.
+    const takeover = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
+    await takeover.addInitScript(() =>
+      sessionStorage.setItem(
+        "usvc-staff-access",
+        `x.${window.btoa(JSON.stringify({ role: "FULFILLMENT", sub: "actor", email: "actor@example.test" }))}.x`,
+      ),
+    );
+    const previousOwner = "66f123456789abcdef012345";
+    const ownedRow = {
+      ...queueOrder,
+      status: "IN_REVIEW",
+      assignedTo: previousOwner,
+      assignedName: "Jane Owner",
+    };
+    const freeRow = { ...queueOrder, id: "flow-free", publicNumber: "USNY-BT-20261023-FREE01" };
+    const takeoverWrites = [];
+    let rejectTakeover = false;
+    await takeover.route("**/api/backend/**", async (route) => {
+      const request = route.request();
+      const path = new URL(request.url()).pathname.replace("/api/backend", "");
+      if (request.method() === "GET")
+        return route.fulfill({
+          status: 200,
+          contentType: "application/json",
+          body: JSON.stringify(
+            path === "/staff/orders"
+              ? { orders: [ownedRow, freeRow], total: 2, pages: 1 }
+              : { orders: [], total: 0 },
+          ),
+        });
+      takeoverWrites.push({ path, payload: request.postDataJSON() });
+      if (rejectTakeover)
+        return route.fulfill({
+          status: 409,
+          contentType: "application/json",
+          body: JSON.stringify({
+            message: "This order is now owned by Sam Third. Refresh and try again.",
+          }),
+        });
+      ownedRow.assignedToMe = true;
+      ownedRow.assignedTo = "actor";
+      ownedRow.assignedName = "Test Actor";
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({
+          ok: true,
+          publicNumber: ownedRow.publicNumber,
+          status: "IN_REVIEW",
+        }),
+      });
+    });
+    const takeoverPage = await takeover.newPage();
+    const takeoverErrors = [];
+    takeoverPage.on("pageerror", (error) => takeoverErrors.push(error.message));
+    await takeoverPage.goto(base + "/staff");
+    const takeButtons = takeoverPage.getByRole("button", { name: /Take Ownership/ });
+    await takeButtons.first().waitFor();
+    assert.equal(await takeButtons.count(), 2);
+    assert.match(await takeButtons.nth(0).getAttribute("class"), /\bamber\b/);
+    assert.match(await takeButtons.nth(1).getAttribute("class"), /\bgreen\b/);
+    assert.equal(await takeButtons.nth(0).isEnabled(), true);
+    await takeButtons.nth(0).click();
+    const takeoverDialog = takeoverPage.getByRole("dialog", { name: "Take Over Ownership" });
+    await takeoverDialog.waitFor();
+    await takeoverDialog.getByText("Jane Owner", { exact: true }).waitFor();
+    await takeoverDialog.getByText(ownedRow.publicNumber, { exact: true }).waitFor();
+    if (process.env.FLOW_TEST_SCREENSHOT)
+      await takeoverPage.screenshot({ path: process.env.FLOW_TEST_SCREENSHOT });
+    assert.equal(takeoverWrites.length, 0, "opening the takeover dialog must not mutate");
+    await takeoverDialog.getByRole("button", { name: "Cancel", exact: true }).click();
+    await takeoverDialog.waitFor({ state: "hidden" });
+    assert.equal(takeoverWrites.length, 0, "cancelling a takeover must not mutate");
+    rejectTakeover = true;
+    await takeButtons.nth(0).click();
+    await takeoverDialog.getByRole("button", { name: "Yes, Take Ownership", exact: true }).click();
+    await takeoverPage
+      .getByRole("alert")
+      .filter({ hasText: "This order is now owned by Sam Third. Refresh and try again." })
+      .waitFor();
+    assert.equal(takeoverWrites.length, 1);
+    rejectTakeover = false;
+    await takeoverDialog.waitFor({ state: "hidden" });
+    await takeButtons.nth(0).click();
+    await takeoverDialog.getByRole("button", { name: "Yes, Take Ownership", exact: true }).click();
+    await takeoverPage.getByRole("heading", { name: "Ownership Taken", exact: true }).waitFor();
+    assert.deepEqual(takeoverWrites.at(-1), {
+      path: "/staff/orders/flow-test/claim",
+      payload: { takeOverFrom: previousOwner },
+    });
+    assert.deepEqual(takeoverErrors, []);
+    passed.push("Ownership takeover names the overwritten owner and requires confirmation");
+    await takeover.close();
     assert.deepEqual(errors, []);
     console.log(
       JSON.stringify({ passed, protectedMutations: writes.length, pageErrors: errors }, null, 2),

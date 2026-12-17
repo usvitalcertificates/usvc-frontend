@@ -7,7 +7,7 @@ import { ALL_STATE_SLUGS, INDEXABLE_STATES, isKnownStateSlug } from "../lib/seo.
 test("application jurisdictions include supported states and unavailable notices", () => {
   assert.equal(ALL_STATE_SLUGS.length, 52);
   assert.equal(new Set(ALL_STATE_SLUGS).size, 52);
-  for (const slug of [...INDEXABLE_STATES, "vermont", "wyoming"])
+  for (const slug of [...INDEXABLE_STATES, "puerto-rico", "vermont", "wyoming"])
     assert.equal(isKnownStateSlug(slug), true, slug);
 });
 
@@ -38,8 +38,8 @@ test("hub/address jurisdictions and order allowlist contain exactly the same slu
   }
 });
 
-test("sitemap jurisdictions exclude only the two unavailable states", () => {
-  assert.equal(new Set(INDEXABLE_STATES).size, 50);
+test("sitemap jurisdictions exclude only the three unavailable states", () => {
+  assert.equal(new Set(INDEXABLE_STATES).size, 49);
   assert.deepEqual(
     [...INDEXABLE_STATES].sort(),
     STATES.filter(({ slug }) => !isStateUnsupported(slug))
@@ -50,8 +50,8 @@ test("sitemap jurisdictions exclude only the two unavailable states", () => {
     STATES.filter(({ slug }) => isStateUnsupported(slug))
       .map(({ slug }) => slug)
       .sort(),
-    ["vermont", "wyoming"],
+    ["puerto-rico", "vermont", "wyoming"],
   );
   assert(INDEXABLE_STATES.includes("district-of-columbia"));
-  assert(INDEXABLE_STATES.includes("puerto-rico"));
+  assert(!INDEXABLE_STATES.includes("puerto-rico"));
 });

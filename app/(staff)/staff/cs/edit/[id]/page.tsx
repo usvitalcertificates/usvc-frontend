@@ -374,8 +374,8 @@ export default function CsEditOrder({ params }: { params: Promise<{ id: string }
           <div className="staff-panel-body">
             {order.assignedTo ? (
               <p style={{ marginBottom: 0 }}>
-                Claimed by <strong>{order.assignedName ?? "another agent"}</strong> — editing is
-                limited to the owner. Ask an ADMIN to reassign it if you need to take over.
+                Owned by <strong>{order.assignedName ?? "another agent"}</strong>. Editing is
+                limited to the owner. Take ownership from the corrections inbox to edit it.
               </p>
             ) : (
               <>

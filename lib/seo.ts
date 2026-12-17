@@ -225,14 +225,14 @@ export const INDEXABLE_STATES = [
   "oklahoma",
   "oregon",
   "pennsylvania",
-  "puerto-rico",
+  // Puerto Rico is listed in the directory but not accepting orders (see below).
   "rhode-island",
   "south-carolina",
   "south-dakota",
   "tennessee",
   "texas",
   "utah",
-  // Vermont + Wyoming listed in the directory but not accepting orders:
+  // Puerto Rico, Vermont + Wyoming listed in the directory but not accepting orders:
   // excluded from the sitemap and detail pages carry noindex.
   "virginia",
   "washington",
@@ -241,7 +241,7 @@ export const INDEXABLE_STATES = [
 ] as const;
 
 /** Exact, lowercase jurisdictions accepted by public application routes. */
-export const ALL_STATE_SLUGS = [...INDEXABLE_STATES, "vermont", "wyoming"] as const;
+export const ALL_STATE_SLUGS = [...INDEXABLE_STATES, "puerto-rico", "vermont", "wyoming"] as const;
 
 const STATE_SLUG_SET = new Set<string>(ALL_STATE_SLUGS);
 
