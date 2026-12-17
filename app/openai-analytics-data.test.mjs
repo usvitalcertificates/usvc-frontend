@@ -76,8 +76,9 @@ test("builds a GTM purchase payload only for a valid paid order", () => {
 });
 
 test("SEO inventory contains canonical application and pilot guide coverage", () => {
-  // 52 directory states minus Vermont + Wyoming (listed but not orderable).
-  assert.equal(INDEXABLE_STATES.length, 50);
+  // 52 directory states minus Puerto Rico, Vermont + Wyoming (listed but not orderable).
+  assert.equal(INDEXABLE_STATES.length, 49);
+  assert.ok(!INDEXABLE_STATES.includes("puerto-rico"));
   assert.ok(!INDEXABLE_STATES.includes("vermont"));
   assert.ok(!INDEXABLE_STATES.includes("wyoming"));
   assert.deepEqual(CERTIFICATE_SLUGS, [

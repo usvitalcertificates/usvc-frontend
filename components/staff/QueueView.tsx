@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
-import { FolderOpen, UserPlus } from "lucide-react";
-import { staffData, staffJson, staffRole } from "@/lib/staff-client";
+import { FolderOpen } from "lucide-react";
+import { staffData, staffRole } from "@/lib/staff-client";
 import { useInactivitySignout, useRequireStaffAuth } from "@/lib/staff-auth-hook";
 import {
   EmptyState,
@@ -12,8 +12,8 @@ import {
   SkeletonRows,
   StatCard,
   StatusPill,
-  TimedActionModal,
 } from "@/components/staff/ui";
+import { TakeOwnershipButton, useOwnershipClaim } from "@/components/staff/useOwnershipClaim";
 import { CopyIconButton } from "@/components/staff/CopyButton";
 import { formatDateUS, formatTimeUS } from "@/lib/date-format";
 
@@ -28,6 +28,7 @@ interface QueueOrder {
   rush: boolean;
   status: string;
   assignedToMe: boolean;
+  assignedTo: string | null;
   assignedName: string | null;
   createdAt: string;
 }
@@ -81,7 +82,6 @@ export function QueueView({
   const [rushOnly, setRushOnly] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [claimed, setClaimed] = useState<{ number: string; id: string } | null>(null);
   const [role, setRole] = useState<string | null>(null);
   const [kpis, setKpis] = useState({ unassigned: 0, mine: 0, attention: 0, ready: 0, rush: 0 });
 
@@ -164,32 +164,12 @@ export function QueueView({
     };
   }, [showKpis, orders.length]);
 
-  const claim = async (id: string, publicNumber: string) => {
-    setError("");
-    try {
-      const { response, data } = await staffData<{ message?: string; status?: string }>(
-        `/staff/orders/${id}/claim`,
-        { method: "POST" },
-      );
-      if (!response.ok) throw new Error(data.message || "Could not take ownership of this order");
-      // Claiming a GTG order means resuming it: the CS lane released it back
-      // for fulfillment. Use the same audited transition as the detail page.
-      if (data.status === "GTG") {
-        try {
-          await staffJson(`/orders/${id}/status`, {
-            method: "PATCH",
-            body: JSON.stringify({ status: "IN_REVIEW" }),
-          });
-        } catch {
-          // Ownership is already assigned; the detail page offers Resume.
-        }
-      }
-      setClaimed({ number: publicNumber, id });
-      await load();
-    } catch (e) {
-      setError(e instanceof Error ? e.message : "Could not take ownership of this order");
-    }
-  };
+  const { claim, dialogs } = useOwnershipClaim({
+    orders,
+    openHref: (id) => `/staff/${id}`,
+    reload: load,
+    onError: setError,
+  });
 
   const resetPage = () => setPage(1);
 
@@ -200,17 +180,7 @@ export function QueueView({
         title={title}
         subtitle={`${subtitle} Showing ${orders.length} of ${total}.`}
       />
-      {claimed ? (
-        <TimedActionModal
-          key={claimed.id}
-          title="Ownership Taken"
-          orderNumber={claimed.number}
-          primaryLabel="Open Order"
-          primaryHref={`/staff/${claimed.id}`}
-          seconds={10}
-          onClose={() => setClaimed(null)}
-        />
-      ) : null}
+      {dialogs}
       {error ? (
         <p role="alert" className="staff-alert error">
           {error}
@@ -406,27 +376,12 @@ export function QueueView({
                     <td>{order.assignedName ?? "Unassigned"}</td>
                     <td>{order.requestor}</td>
                     <td style={{ whiteSpace: "nowrap" }}>
-                      {!order.assignedName ? (
-                        <button
-                          type="button"
-                          className="staff-btn"
-                          onClick={() => void claim(order.id, order.publicNumber)}
-                        >
-                          <UserPlus aria-hidden style={{ width: 15, height: 15 }} /> Take Ownership
-                        </button>
-                      ) : order.assignedToMe || role === "ADMIN" ? (
-                        <Link className="staff-btn green" href={`/staff/${order.id}`}>
+                      {order.assignedName && (order.assignedToMe || role === "ADMIN") ? (
+                        <Link className="staff-btn" href={`/staff/${order.id}`}>
                           <FolderOpen aria-hidden style={{ width: 15, height: 15 }} /> Open Order
                         </Link>
                       ) : (
-                        <button
-                          type="button"
-                          className="staff-btn green"
-                          disabled
-                          title={`Claimed by ${order.assignedName} — only the owner can open it`}
-                        >
-                          <FolderOpen aria-hidden style={{ width: 15, height: 15 }} /> Open Order
-                        </button>
+                        <TakeOwnershipButton order={order} onClaim={claim} />
                       )}
                     </td>
                   </tr>

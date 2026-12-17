@@ -1656,6 +1656,14 @@ label.staff-icon-btn {
   background: #15803d;
   color: #fff;
 }
+/* Amber: the action overwrites another staff member's ownership. */
+.staff-btn.amber {
+  background: var(--flow-warning);
+}
+.staff-btn.amber:hover {
+  background: #92400e;
+  color: #fff;
+}
 
 /* Alerts name the outcome; errors add the fix. */
 .staff-alert {

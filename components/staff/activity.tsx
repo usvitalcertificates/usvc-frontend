@@ -57,6 +57,7 @@ export function humanizeActivity(entry: ActivityEntryLike): string {
     status?: string;
     field?: string;
     substatus?: string;
+    takenOverFrom?: string;
   };
   if (meta.status) {
     const label = `${base} → ${STATUS_LABELS[meta.status] ?? meta.status}`;
@@ -65,6 +66,8 @@ export function humanizeActivity(entry: ActivityEntryLike): string {
       : label;
   }
   if (meta.field) return `${base} (${meta.field === "ssn" ? "SSN" : "card"})`;
+  if (action === "order_claimed" && typeof meta.takenOverFrom === "string")
+    return "Ownership taken over from previous owner";
   return base;
 }
 
